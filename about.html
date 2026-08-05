@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Tentang Saya - CREATIVE.DEV</title>
+  <meta name="description"
+    content="Pelajari lebih lanjut tentang perjalanan profesional, keahlian, dan filosofi desain saya sebagai UI/UX Engineer dan Front-end Developer." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#00dbe9", "on-tertiary": "#313030",
+            "on-secondary-fixed-variant": "#474646", "on-secondary-container": "#bab8b7",
+            "on-error": "#690005", "inverse-primary": "#006970",
+            "on-tertiary-fixed-variant": "#474746", "surface-variant": "#333535",
+            "surface-dim": "#121414", "surface-container-high": "#282a2b",
+            "tertiary": "#f8f5f5", "on-background": "#e2e2e2",
+            "on-secondary": "#313030", "on-primary-fixed-variant": "#004f54",
+            "primary": "#dbfcff", "tertiary-fixed": "#e5e2e1",
+            "surface-container-lowest": "#0c0f0f", "inverse-on-surface": "#2f3131",
+            "secondary": "#c9c6c5", "surface": "#121414",
+            "outline-variant": "#3b494b", "error": "#ffb4ab",
+            "primary-fixed": "#7df4ff", "on-tertiary-container": "#5f5e5e",
+            "on-primary-container": "#006970", "inverse-surface": "#e2e2e2",
+            "on-error-container": "#ffdad6", "surface-container": "#1e2020",
+            "primary-fixed-dim": "#00dbe9", "background": "#121414",
+            "secondary-fixed": "#e5e2e1", "surface-container-low": "#1a1c1c",
+            "on-surface-variant": "#b9cacb", "secondary-fixed-dim": "#c9c6c5",
+            "on-primary-fixed": "#002022", "tertiary-container": "#dcd9d8",
+            "surface-container-highest": "#333535", "on-tertiary-fixed": "#1c1b1b",
+            "error-container": "#93000a", "primary-container": "#00f0ff",
+            "surface-bright": "#38393a", "secondary-container": "#4a4949",
+            "on-primary": "#00363a", "on-surface": "#e2e2e2",
+            "outline": "#849495", "on-secondary-fixed": "#1c1b1b",
+            "tertiary-fixed-dim": "#c8c6c5"
+          },
+          "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+          "spacing": {
+            "stack-md": "32px", "stack-lg": "64px", "gutter": "32px",
+            "stack-sm": "16px", "container-max": "1280px", "section-gap": "120px", "unit": "8px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"], "body-md": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"], "label-sm": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+            "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0A0A0A;
+      color: #e2e2e2;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #333535;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    #mobile-menu.open {
+      max-height: 300px;
+      opacity: 1;
+    }
+
+    /* Skill tabs */
+    .skill-panel {
+      display: none;
+    }
+
+    .skill-panel.active {
+      display: grid;
+    }
+
+    .tab-btn.active {
+      color: #00f0ff;
+      border-bottom: 2px solid #00f0ff;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-title {
+      animation: fadeInUp 0.9s ease both;
+    }
+
+    .page-subtitle {
+      animation: fadeInUp 0.9s 0.15s ease both;
+    }
+  </style>
+</head>
+
+<body class="antialiased font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+
+  <!-- TopNavBar -->
+  <nav
+    class="w-full fixed top-0 left-0 z-50 bg-surface/80 backdrop-blur-md border-b border-white/10 duration-300 ease-in-out">
+    <div class="flex justify-between items-center px-gutter py-stack-sm max-w-container-max mx-auto">
+      <a class="font-headline-md text-headline-md tracking-tighter text-on-surface hover:opacity-80 transition-opacity"
+        href="index.html">RNDY PORTFOLIO</a>
+      <div class="hidden md:flex gap-8 items-center">
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html">Home</a>
+        <a class="text-primary font-bold border-b-2 border-primary pb-1" href="about.html">About</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="projects.html">Projects</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Contact</a>
+        <a href="contact.html"
+          class="font-label-sm text-label-sm bg-primary-container text-on-primary-container px-6 py-3 rounded hover:opacity-80 transition-opacity font-bold">Let's
+          Talk</a>
+      </div>
+      <button class="md:hidden text-on-surface" id="menu-toggle" aria-label="Toggle menu">
+        <span class="material-symbols-outlined" id="menu-icon">menu</span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden border-t border-white/10 bg-surface/95 backdrop-blur-md">
+      <div class="flex flex-col px-gutter py-4 gap-4">
+        <a class="font-body-md text-on-surface-variant" href="index.html">Home</a>
+        <a class="font-body-md text-primary font-bold" href="about.html">About</a>
+        <a class="font-body-md text-on-surface-variant" href="projects.html">Projects</a>
+        <a class="font-body-md text-on-surface-variant" href="contact.html">Contact</a>
+        <a href="contact.html"
+          class="bg-primary-container text-[#0A0A0A] font-label-sm text-label-sm px-6 py-3 rounded font-bold text-center mt-2">Let's
+          Talk</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Canvas -->
+  <main
+    class="pt-[100px] px-gutter md:px-gutter lg:px-0 max-w-container-max mx-auto flex flex-col gap-section-gap pb-section-gap">
+
+    <!-- Hero / Introduction -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center min-h-[60vh] mt-stack-lg">
+      <div class="md:col-span-7 flex flex-col gap-stack-md">
+        <span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest page-title">About
+          Me</span>
+        <h1
+          class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface page-title">
+          Terus Mengembangkan<br />
+          <span class="text-primary-container">Kemampuan</span> Digital.
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl page-subtitle">
+          Sebagai mahasiswa di bidang Teknologi Informasi, saya memiliki semangat untuk terus belajar dan berkembang
+          dalam pengembangan web. Saya berfokus pada pembuatan website yang responsif, mudah digunakan, dan memiliki
+          tampilan yang menarik, sambil terus memperluas pengetahuan melalui berbagai proyek dan eksplorasi teknologi
+          terbaru.
+        </p>
+        <div class="flex gap-4 pt-4 page-subtitle">
+          <a class="font-label-sm text-label-sm border border-white/30 text-on-surface px-6 py-3 rounded flex items-center gap-2 hover:border-primary-container hover:text-primary-container transition-colors"
+            href="#experience">
+            Jelajahi Proyek
+            <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+          </a>
+        </div>
+      </div>
+      <div
+        class="md:col-span-5 relative h-[400px] w-full rounded-xl bg-[#1A1A1A] border border-white/10 overflow-hidden group page-subtitle">
+        <!-- [EDIT DI SINI]: Ganti URL 'src' dengan link foto profil Anda (Portrait / Gaya Bebas) -->
+        <img
+          class="object-cover w-full h-full opacity-80 group-hover:opacity-100 transition-opacity duration-500 grayscale group-hover:grayscale-0"
+          src="pp.png" alt="Portrait profesional" />
+        <div
+          class="absolute inset-0 border border-primary-container/0 group-hover:border-primary-container/100 transition-colors duration-500 pointer-events-none z-10 rounded-xl">
+        </div>
+        <!-- Overlay label -->
+        <div
+          class="absolute bottom-4 left-4 font-label-sm text-label-sm text-on-surface bg-surface-dim/80 px-3 py-1 rounded backdrop-blur-sm border border-white/10">
+          Information Technology Student</div>
+      </div>
+    </section>
+
+    <!-- My Journey -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter" id="journey">
+      <div class="md:col-span-4">
+        <h2 class="font-headline-md text-headline-md text-on-surface sticky top-[120px]">Perjalanan Saya</h2>
+      </div>
+      <div class="md:col-span-8 flex flex-col gap-stack-md">
+        <div
+          class="bg-[#1A1A1A] p-stack-md rounded-xl border border-white/10 hover:border-primary-container/50 transition-colors reveal">
+          <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+            Ketertarikan saya terhadap dunia teknologi dimulai dari rasa ingin tahu tentang bagaimana sebuah website
+            dan aplikasi dapat dibuat. Sejak saat itu, saya mulai mempelajari dasar-dasar pemrograman, pengembangan
+            web, serta desain antarmuka melalui perkuliahan, proyek pribadi, dan pembelajaran mandiri.
+          </p>
+          <p class="font-body-lg text-body-lg text-on-surface-variant">
+            Filosofi saya sederhana: <strong class="text-primary-container font-normal">Belajar, Berkembang, dan Terus
+              Berkarya.</strong> Saya percaya bahwa menjadi developer bukan hanya tentang menulis kode, tetapi juga
+            memahami kebutuhan pengguna dan menciptakan solusi yang sederhana, bermanfaat, dan mudah digunakan.
+            Saya terus belajar agar setiap proyek yang saya kerjakan menjadi lebih baik dari proyek sebelumnya.
+          </p>
+        </div>
+        <!-- Bento Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-sm mt-4 reveal">
+          <div class="h-64 bg-[#1A1A1A] rounded-xl border border-white/10 relative overflow-hidden group">
+            <img class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-300"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE1UnLZighxndHy3iOSw6xx6UAuid9PlqLJbbPfOh6ygoRufHUihF9BNdORINl_QrgS0uV3JVrRqdHGL1IzoOLgLfj7DWhgroyVLnQZcAyQvjz5Lb1LEF5UzNIDBhEU8hvDaMXF5kCHWkPS7oBsRECmVnhWpY0CtAhcZXZiXQWnmYJ6NMjCvv8U800ow2j6h482YX8Nd3kTBr0weLPYZQlVxsixyRRlRO11F9Lf39NNtNtReXdKVYp"
+              alt="Keyboard setup" />
+            <div
+              class="absolute bottom-4 left-4 font-label-sm text-label-sm text-on-surface bg-surface-dim/80 px-2 py-1 rounded">
+              Kode sebagai Kanvas</div>
+          </div>
+          <div
+            class="h-64 bg-surface-container rounded-xl border border-white/10 flex items-center justify-center p-stack-md group hover:border-primary-container transition-colors">
+            <blockquote class="font-body-lg text-body-lg text-on-surface italic text-center">
+              "Desain bukan hanya tentang bagaimana tampilannya, tetapi bagaimana ia berfungsi secara holistik."
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+      <div class="md:col-span-4">
+        <h2 class="font-headline-md text-headline-md text-on-surface sticky top-[120px]">Keahlian</h2>
+      </div>
+      <div class="md:col-span-8">
+        <!-- Tabs -->
+        <div class="mb-stack-sm flex gap-6 border-b border-white/10 pb-0">
+          <button class="tab-btn active font-label-sm text-label-sm pb-3 transition-colors"
+            data-tab="technical">Teknis</button>
+          <button
+            class="tab-btn font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface pb-3 transition-colors"
+            data-tab="design">Desain</button>
+          <button
+            class="tab-btn font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface pb-3 transition-colors"
+            data-tab="soft">Soft Skills</button>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="skill-panel active grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4" id="technical">
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">code</span>
+            <span class="font-label-sm text-label-sm text-on-surface">HTML/CSS</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">javascript</span>
+            <span class="font-label-sm text-label-sm text-on-surface">JavaScript (ES6+)</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">view_quilt</span>
+            <span class="font-label-sm text-label-sm text-on-surface">React &amp; Next.js</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">css</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Tailwind CSS</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">api</span>
+            <span class="font-label-sm text-label-sm text-on-surface">REST &amp; GraphQL</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">animation</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Framer Motion</span>
+          </div>
+        </div>
+
+        <!-- Design Skills -->
+        <div class="skill-panel grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4" id="design">
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">design_services</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Figma</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">palette</span>
+            <span class="font-label-sm text-label-sm text-on-surface">UI System Design</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">touch_app</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Interaction Design</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">grid_view</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Layout &amp; Typography</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">accessibility</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Accessibility (A11y)</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">phone_iphone</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Responsive Design</span>
+          </div>
+        </div>
+
+        <!-- Soft Skills -->
+        <div class="skill-panel grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4" id="soft">
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">groups</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Team Collaboration</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">psychology</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Problem Solving</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">record_voice_over</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Komunikasi</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">task_alt</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Manajemen Proyek</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">schedule</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Time Management</span>
+          </div>
+          <div
+            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
+            <span class="material-symbols-outlined text-primary-container">auto_stories</span>
+            <span class="font-label-sm text-label-sm text-on-surface">Continuous Learning</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section
+      class="bg-[#1A1A1A] border border-white/10 rounded-xl p-stack-lg flex flex-col items-center text-center relative overflow-hidden group hover:border-primary-container/30 transition-colors">
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern height="40" id="grid-pattern-about" patternUnits="userSpaceOnUse" width="40">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-width="0.5"></path>
+            </pattern>
+          </defs>
+          <rect fill="url(#grid-pattern-about)" height="100%" width="100%"></rect>
+        </svg>
+      </div>
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl pointer-events-none group-hover:bg-primary-container/10 transition-all duration-700">
+      </div>
+      <h2
+        class="font-display-lg-mobile text-display-lg-mobile md:font-headline-md md:text-headline-md text-on-surface mb-4 z-10">
+        Mari Bangun Sesuatu yang Luar Biasa.</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8 z-10">
+        Saya selalu terbuka untuk mendiskusikan desain produk, proyek kolaborasi, atau sekadar bertukar pikiran tentang
+        tren antarmuka terbaru.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 z-10">
+        <a class="font-label-sm text-label-sm bg-primary-container text-on-primary-container px-8 py-4 rounded font-bold hover:opacity-90 hover:scale-105 transition-all"
+          href="contact.html">
+          Mulai Percakapan
+        </a>
+        <a class="font-label-sm text-label-sm border border-white/30 text-on-surface px-8 py-4 rounded hover:border-primary-container hover:text-primary-container transition-colors"
+          href="projects.html">
+          Lihat Proyek Saya
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-white/10 bg-surface-container mt-section-gap">
+    <div
+      class="flex flex-col md:flex-row justify-between items-center px-gutter py-stack-lg max-w-container-max mx-auto gap-stack-md">
+      <!-- [EDIT DI SINI]: Nama di Footer -->
+      <div class="font-headline-md text-headline-md text-on-surface">RNDY PORTFOLIO</div>
+      <div class="flex gap-6">
+        <!-- [EDIT DI SINI]: Ganti href="#" dengan link sosial media Anda -->
+        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
+          href="#">LinkedIn</a>
+        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
+          href="#">GitHub</a>
+        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
+          href="#">Twitter</a>
+        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
+          href="contact.html">Email</a>
+      </div>
+      <!-- [EDIT DI SINI]: Copyright Text -->
+      <div class="font-label-sm text-label-sm text-on-secondary-container">© 2026 RNDY PORTFOLIO. All rights
+        reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      menuIcon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
+    });
+
+    // Skill tabs
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.skill-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>

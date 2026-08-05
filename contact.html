@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Kontak - RNDY PORTFOLIO</title>
+  <meta name="description"
+    content="Hubungi RNDY untuk mendiskusikan proyek kolaborasi, peluang freelance, atau sekadar bertukar pikiran tentang desain dan pengembangan web." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#00dbe9", "on-tertiary": "#313030",
+            "on-secondary-fixed-variant": "#474646", "on-secondary-container": "#bab8b7",
+            "on-error": "#690005", "inverse-primary": "#006970",
+            "on-tertiary-fixed-variant": "#474746", "surface-variant": "#333535",
+            "surface-dim": "#121414", "surface-container-high": "#282a2b",
+            "tertiary": "#f8f5f5", "on-background": "#e2e2e2",
+            "on-secondary": "#313030", "on-primary-fixed-variant": "#004f54",
+            "primary": "#dbfcff", "tertiary-fixed": "#e5e2e1",
+            "surface-container-lowest": "#0c0f0f", "inverse-on-surface": "#2f3131",
+            "secondary": "#c9c6c5", "surface": "#121414",
+            "outline-variant": "#3b494b", "error": "#ffb4ab",
+            "primary-fixed": "#7df4ff", "on-tertiary-container": "#5f5e5e",
+            "on-primary-container": "#006970", "inverse-surface": "#e2e2e2",
+            "on-error-container": "#ffdad6", "surface-container": "#1e2020",
+            "primary-fixed-dim": "#00dbe9", "background": "#121414",
+            "secondary-fixed": "#e5e2e1", "surface-container-low": "#1a1c1c",
+            "on-surface-variant": "#b9cacb", "secondary-fixed-dim": "#c9c6c5",
+            "on-primary-fixed": "#002022", "tertiary-container": "#dcd9d8",
+            "surface-container-highest": "#333535", "on-tertiary-fixed": "#1c1b1b",
+            "error-container": "#93000a", "primary-container": "#00f0ff",
+            "surface-bright": "#38393a", "secondary-container": "#4a4949",
+            "on-primary": "#00363a", "on-surface": "#e2e2e2",
+            "outline": "#849495", "on-secondary-fixed": "#1c1b1b",
+            "tertiary-fixed-dim": "#c8c6c5"
+          },
+          "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+          "spacing": {
+            "stack-md": "32px", "stack-lg": "64px", "gutter": "32px",
+            "stack-sm": "16px", "container-max": "1280px", "section-gap": "120px", "unit": "8px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"], "body-md": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"], "label-sm": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+            "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0A0A0A;
+      color: #e2e2e2;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #333535;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    #mobile-menu.open {
+      max-height: 300px;
+      opacity: 1;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.8s ease both;
+    }
+
+    .fade-in-2 {
+      animation: fadeInUp 0.8s 0.15s ease both;
+    }
+
+    .fade-in-3 {
+      animation: fadeInUp 0.8s 0.3s ease both;
+    }
+
+    /* Form focus */
+    .form-input {
+      background: #1e2020;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e2e2;
+      border-radius: 0.25rem;
+      padding: 12px 16px;
+      width: 100%;
+      font-family: Inter, sans-serif;
+      font-size: 16px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: #00f0ff;
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+    }
+
+    .form-input::placeholder {
+      color: #849495;
+    }
+
+    /* Contact card hover */
+    .contact-card {
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 240, 255, 0.4);
+    }
+
+    /* Submit button animation */
+    .submit-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .submit-btn:hover::after {
+      transform: translateX(100%);
+    }
+
+    /* Success message */
+    #success-msg {
+      display: none;
+    }
+
+    #success-msg.show {
+      display: flex;
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 6px #00f0ff;
+      }
+
+      50% {
+        box-shadow: 0 0 18px #00f0ff, 0 0 30px #00f0ff44;
+      }
+    }
+
+    .pulse-dot {
+      animation: pulse-glow 2s ease-in-out infinite;
+      background-color: #00f0ff;
+      border-radius: 50%;
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+
+<body
+  class="antialiased font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+
+  <!-- TopNavBar -->
+  <nav class="w-full fixed top-0 left-0 z-50 bg-surface/80 backdrop-blur-md border-b border-white/10">
+    <div class="flex justify-between items-center px-gutter py-stack-sm max-w-container-max mx-auto">
+      <a class="font-headline-md text-headline-md tracking-tighter text-on-surface hover:opacity-80 transition-opacity"
+        href="index.html">RNDY PORTFOLIO</a>
+      <div class="hidden md:flex gap-8 items-center">
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html">Home</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="about.html">About</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="projects.html">Projects</a>
+        <a class="text-primary font-bold border-b-2 border-primary pb-1" href="contact.html">Contact</a>
+        <a href="contact.html"
+          class="font-label-sm text-label-sm bg-primary-container text-on-primary-container px-6 py-3 rounded hover:opacity-80 transition-opacity font-bold">Let's
+          Talk</a>
+      </div>
+      <button class="md:hidden text-on-surface" id="menu-toggle" aria-label="Toggle menu">
+        <span class="material-symbols-outlined" id="menu-icon">menu</span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden border-t border-white/10 bg-surface/95 backdrop-blur-md">
+      <div class="flex flex-col px-gutter py-4 gap-4">
+        <a class="font-body-md text-on-surface-variant" href="index.html">Home</a>
+        <a class="font-body-md text-on-surface-variant" href="about.html">About</a>
+        <a class="font-body-md text-on-surface-variant" href="projects.html">Projects</a>
+        <a class="font-body-md text-primary font-bold" href="contact.html">Contact</a>
+        <a href="contact.html"
+          class="bg-primary-container text-[#0A0A0A] font-label-sm text-label-sm px-6 py-3 rounded font-bold text-center mt-2">Let's
+          Talk</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow pt-[100px]">
+
+    <!-- Page Header -->
+    <section class="max-w-container-max mx-auto px-gutter py-stack-lg mt-stack-md">
+      <div class="max-w-2xl">
+        <span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest fade-in">Get In
+          Touch</span>
+        <h1
+          class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mt-3 mb-stack-sm fade-in">
+          Mari <span class="text-primary-container">Berkolaborasi.</span>
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant fade-in-2">
+          Saya selalu terbuka untuk peluang baru — proyek freelance, kolaborasi kreatif, atau bahkan sekadar percakapan
+          tentang desain dan teknologi.
+        </p>
+        <!-- Availability badge -->
+        <div
+          class="inline-flex items-center gap-2 mt-6 px-4 py-2 rounded-sm bg-surface-container border border-white/10 font-label-sm text-label-sm text-primary fade-in-3">
+          <span class="pulse-dot"></span>
+          Tersedia untuk proyek baru — Respons dalam 24 jam
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Contact Layout -->
+    <section class="max-w-container-max mx-auto px-gutter py-stack-lg pb-section-gap">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-stack-md">
+
+        <!-- Contact Form (Left) -->
+        <div class="lg:col-span-3 bg-surface-container rounded-xl border border-white/10 p-stack-md fade-in-2">
+          <h2 class="font-headline-md text-[22px] text-on-surface mb-stack-sm">Kirim Pesan</h2>
+
+          <!-- Success Message -->
+          <div id="success-msg" class="hidden flex-col items-center justify-center py-16 text-center">
+            <div
+              class="w-16 h-16 rounded-full bg-primary-container/20 border border-primary-container flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined text-primary-container text-[32px]">check_circle</span>
+            </div>
+            <h3 class="font-headline-md text-[20px] text-on-surface mb-2">Pesan Terkirim!</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Terima kasih sudah menghubungi saya. Saya akan
+              membalas dalam 24 jam.</p>
+            <button id="send-another"
+              class="mt-6 font-label-sm text-label-sm text-primary-container border border-primary-container/40 px-6 py-3 rounded hover:bg-primary-container/10 transition-colors">
+              Kirim Pesan Lain
+            </button>
+          </div>
+
+          <!-- [EDIT DI SINI]: Ganti URL action di bawah dengan URL Formspree Anda -->
+          <form id="contact-form" class="flex flex-col gap-5" action="https://formspree.io/f/xbgrjdba" method="POST"
+            novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant mb-2 block" for="name">Nama Lengkap
+                  *</label>
+                <input class="form-input" id="name" name="name" type="text" placeholder="Nama Anda" required />
+              </div>
+              <div>
+                <label class="font-label-sm text-label-sm text-on-surface-variant mb-2 block" for="email">Email
+                  *</label>
+                <input class="form-input" id="email" name="email" type="email" placeholder="nama@email.com" required />
+              </div>
+            </div>
+            <div>
+              <label class="font-label-sm text-label-sm text-on-surface-variant mb-2 block" for="subject">Subjek</label>
+              <input class="form-input" id="subject" name="subject" type="text" placeholder="Topik pesan Anda" />
+            </div>
+            <div>
+              <label class="font-label-sm text-label-sm text-on-surface-variant mb-2 block" for="project-type">Jenis
+                Proyek</label>
+              <select class="form-input" id="project-type" name="project_type">
+                <option value="" style="background:#1e2020">Pilih jenis proyek...</option>
+                <option value="ui-ux" style="background:#1e2020">UI/UX Design</option>
+                <option value="frontend" style="background:#1e2020">Frontend Development</option>
+                <option value="fullstack" style="background:#1e2020">Full-stack Development</option>
+                <option value="branding" style="background:#1e2020">Branding & Identity</option>
+                <option value="konsultasi" style="background:#1e2020">Konsultasi</option>
+                <option value="lainnya" style="background:#1e2020">Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-label-sm text-label-sm text-on-surface-variant mb-2 block" for="message">Pesan
+                *</label>
+              <textarea class="form-input resize-none" id="message" name="message" rows="5"
+                placeholder="Ceritakan tentang proyek Anda, timeline, dan anggaran yang tersedia..."
+                required></textarea>
+            </div>
+            <div id="form-error" class="hidden font-label-sm text-label-sm text-error"></div>
+            <button type="submit"
+              class="submit-btn bg-primary-container text-on-primary-container font-label-sm text-label-sm px-8 py-4 rounded font-bold hover:opacity-95 flex items-center justify-center gap-2 w-full sm:w-auto sm:self-start">
+              <span id="btn-text">Kirim Pesan</span>
+              <span class="material-symbols-outlined text-[18px]" id="btn-icon">send</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Info (Right) -->
+        <div class="lg:col-span-2 flex flex-col gap-4">
+
+          <!-- Direct Contact -->
+          <div class="bg-surface-container rounded-xl border border-white/10 p-stack-md fade-in-3">
+            <h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-4">Kontak
+              Langsung</h3>
+            <div class="flex flex-col gap-3">
+              <!-- [EDIT DI SINI]: Ganti href "mailto:..." dan text email Anda -->
+              <a href="mailto:randikaarieffadilah109@gmail.com"
+                class="contact-card flex items-center gap-4 p-3 rounded-lg border border-white/5 bg-surface-dim hover:bg-surface-container-high">
+                <div
+                  class="w-10 h-10 rounded-lg bg-primary-container/10 border border-primary-container/20 flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-primary-container text-[20px]">mail</span>
+                </div>
+                <div>
+                  <div class="font-label-sm text-label-sm text-on-surface-variant">Email</div>
+                  <div class="font-body-md text-body-md text-on-surface">randikaarieffadilah109@gmail.com</div>
+                </div>
+              </a>
+              <!-- [EDIT DI SINI]: Ganti href dengan link LinkedIn Anda -->
+              <a href="https://www.linkedin.com/in/randika-arief-fadilah-25a28a427/"
+                class="contact-card flex items-center gap-4 p-3 rounded-lg border border-white/5 bg-surface-dim hover:bg-surface-container-high">
+                <div
+                  class="w-10 h-10 rounded-lg bg-primary-container/10 border border-primary-container/20 flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-primary-container text-[20px]">work</span>
+                </div>
+                <div>
+                  <div class="font-label-sm text-label-sm text-on-surface-variant">LinkedIn</div>
+                  <div class="font-body-md text-body-md text-on-surface">linkedin.com/in/randika-arief-fadilah</div>
+                </div>
+              </a>
+              <!-- [EDIT DI SINI]: Ganti href dengan link GitHub Anda -->
+              <a href="https://github.com/Randikaarief"
+                class="contact-card flex items-center gap-4 p-3 rounded-lg border border-white/5 bg-surface-dim hover:bg-surface-container-high">
+                <div
+                  class="w-10 h-10 rounded-lg bg-primary-container/10 border border-primary-container/20 flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-primary-container text-[20px]">code</span>
+                </div>
+                <div>
+                  <div class="font-label-sm text-label-sm text-on-surface-variant">GitHub</div>
+                  <div class="font-body-md text-body-md text-on-surface">github.com/Randikaarief</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Availability -->
+          <div class="bg-surface-container rounded-xl border border-white/10 p-stack-md fade-in-3">
+            <h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-4">Ketersediaan
+            </h3>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="font-body-md text-body-md text-on-surface-variant">Status</span>
+                <span class="inline-flex items-center gap-2 font-label-sm text-label-sm text-primary">
+                  <span class="pulse-dot"></span>
+                  Tersedia
+                </span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-body-md text-body-md text-on-surface-variant">Waktu Respons</span>
+                <span class="font-label-sm text-label-sm text-on-surface">&lt; 24 jam</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-body-md text-body-md text-on-surface-variant">Zona Waktu</span>
+                <span class="font-label-sm text-label-sm text-on-surface">WIB (UTC+7)</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-body-md text-body-md text-on-surface-variant">Bahasa</span>
+                <span class="font-label-sm text-label-sm text-on-surface">ID / EN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Quick Links -->
+          <div class="bg-surface-container rounded-xl border border-white/10 p-stack-md fade-in-3">
+            <h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-4">Ikuti Saya
+            </h3>
+            <div class="grid grid-cols-2 gap-3">
+              <!-- [EDIT DI SINI]: Ganti href dengan link sosial media tambahan (Twitter/Dribbble dll) -->
+              <a href="https://www.instagram.com/randikarief_/"
+                class="contact-card flex items-center gap-3 p-3 rounded-lg border border-white/5 bg-surface-dim hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-primary-container text-[18px]">alternate_email</span>
+                <span class="font-label-sm text-label-sm text-on-surface">Instagram</span>
+              </a>
+              <a href="https://www.tiktok.com/@randikarief_"
+                class="contact-card flex items-center gap-3 p-3 rounded-lg border border-white/5 bg-surface-dim hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-primary-container text-[18px]">photo_camera</span>
+                <span class="font-label-sm text-label-sm text-on-surface">TikTok</span>
+              </a>
+              <a href="#"
+                class="contact-card flex items-center gap-3 p-3 rounded-lg border border-white/5 bg-surface-dim hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-primary-container text-[18px]">video_library</span>
+                <span class="font-label-sm text-label-sm text-on-surface">YouTube</span>
+              </a>
+              <a href="#"
+                class="contact-card flex items-center gap-3 p-3 rounded-lg border border-white/5 bg-surface-dim hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-primary-container text-[18px]">article</span>
+                <span class="font-label-sm text-label-sm text-on-surface">Medium</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-white/10 bg-surface-container mt-auto">
+    <div
+      class="flex flex-col md:flex-row justify-between items-center px-gutter py-stack-lg max-w-container-max mx-auto gap-stack-md">
+      <!-- [EDIT DI SINI]: Nama di Footer -->
+      <div class="font-headline-md text-headline-md text-on-surface">RNDY PORTFOLIO</div>
+      <div class="flex gap-6">
+        <!-- [EDIT DI SINI]: Ganti href="#" dengan link sosial media Anda -->
+        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
+          href="#">LinkedIn</a>
+        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
+          href="#">GitHub</a>
+        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
+          href="#">Twitter</a>
+        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
+          href="contact.html">Email</a>
+      </div>
+      <!-- [EDIT DI SINI]: Copyright Text -->
+      <div class="font-label-sm text-label-sm text-on-secondary-container">© 2026 RNDY PORTFOLIO. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      menuIcon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
+    });
+
+    // Form submission simulation
+    const form = document.getElementById('contact-form');
+    const successMsg = document.getElementById('success-msg');
+    const formError = document.getElementById('form-error');
+    const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
+    const sendAnother = document.getElementById('send-another');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        formError.textContent = 'Mohon isi semua kolom yang wajib diisi (*)';
+        formError.classList.remove('hidden');
+        return;
+      }
+      formError.classList.add('hidden');
+
+      // Loading state
+      btnText.textContent = 'Mengirim...';
+      btnIcon.textContent = 'hourglass_empty';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          form.style.display = 'none';
+          successMsg.classList.add('show');
+        } else {
+          const data = await response.json();
+          if (Object.hasOwn(data, 'errors')) {
+            formError.textContent = data["errors"].map(error => error["message"]).join(", ");
+          } else {
+            formError.textContent = 'Oops! Terjadi kesalahan saat mengirim pesan Anda.';
+          }
+          formError.classList.remove('hidden');
+          btnText.textContent = 'Kirim Pesan';
+          btnIcon.textContent = 'send';
+        }
+      } catch (error) {
+        formError.textContent = 'Oops! Terjadi masalah koneksi internet.';
+        formError.classList.remove('hidden');
+        btnText.textContent = 'Kirim Pesan';
+        btnIcon.textContent = 'send';
+      }
+    });
+
+    sendAnother.addEventListener('click', () => {
+      form.reset();
+      form.style.display = 'flex';
+      form.style.flexDirection = 'column';
+      successMsg.classList.remove('show');
+      btnText.textContent = 'Kirim Pesan';
+      btnIcon.textContent = 'send';
+    });
+  </script>
+</body>
+
+</html>

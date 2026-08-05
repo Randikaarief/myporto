@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Galeri Proyek - CREATIVE.DEV</title>
+<meta name="description" content="Jelajahi koleksi proyek terpilih: dari Fintech Dashboard hingga E-commerce platform, setiap proyek menceritakan solusi nyata dari masalah desain dan teknis."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-tint": "#00dbe9", "on-tertiary": "#313030",
+          "on-secondary-fixed-variant": "#474646", "on-secondary-container": "#bab8b7",
+          "on-error": "#690005", "inverse-primary": "#006970",
+          "on-tertiary-fixed-variant": "#474746", "surface-variant": "#333535",
+          "surface-dim": "#121414", "surface-container-high": "#282a2b",
+          "tertiary": "#f8f5f5", "on-background": "#e2e2e2",
+          "on-secondary": "#313030", "on-primary-fixed-variant": "#004f54",
+          "primary": "#dbfcff", "tertiary-fixed": "#e5e2e1",
+          "surface-container-lowest": "#0c0f0f", "inverse-on-surface": "#2f3131",
+          "secondary": "#c9c6c5", "surface": "#121414",
+          "outline-variant": "#3b494b", "error": "#ffb4ab",
+          "primary-fixed": "#7df4ff", "on-tertiary-container": "#5f5e5e",
+          "on-primary-container": "#006970", "inverse-surface": "#e2e2e2",
+          "on-error-container": "#ffdad6", "surface-container": "#1e2020",
+          "primary-fixed-dim": "#00dbe9", "background": "#121414",
+          "secondary-fixed": "#e5e2e1", "surface-container-low": "#1a1c1c",
+          "on-surface-variant": "#b9cacb", "secondary-fixed-dim": "#c9c6c5",
+          "on-primary-fixed": "#002022", "tertiary-container": "#dcd9d8",
+          "surface-container-highest": "#333535", "on-tertiary-fixed": "#1c1b1b",
+          "error-container": "#93000a", "primary-container": "#00f0ff",
+          "surface-bright": "#38393a", "secondary-container": "#4a4949",
+          "on-primary": "#00363a", "on-surface": "#e2e2e2",
+          "outline": "#849495", "on-secondary-fixed": "#1c1b1b",
+          "tertiary-fixed-dim": "#c8c6c5"
+        },
+        "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+        "spacing": {
+          "stack-md": "32px", "stack-lg": "64px", "gutter": "32px",
+          "stack-sm": "16px", "container-max": "1280px", "section-gap": "120px", "unit": "8px"
+        },
+        "fontFamily": {
+          "body-lg": ["Inter"], "body-md": ["Inter"],
+          "display-lg-mobile": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"], "label-sm": ["JetBrains Mono"]
+        },
+        "fontSize": {
+          "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+          "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+          "display-lg-mobile": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+          "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+          "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+          "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #0A0A0A; color: #e2e2e2; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0A0A0A; }
+  ::-webkit-scrollbar-thumb { background: #333535; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+
+  #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.4s ease; opacity: 0; }
+  #mobile-menu.open { max-height: 300px; opacity: 1; }
+
+  .project-card {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 20px 60px rgba(0, 240, 255, 0.08);
+  }
+  .project-image { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .project-card:hover .project-image { transform: scale(1.06); }
+
+  /* Filter buttons */
+  .filter-btn { transition: all 0.2s ease; }
+  .filter-btn.active {
+    background-color: #00f0ff;
+    color: #002022;
+  }
+
+  /* Project items hide/show */
+  .project-item {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .project-item.hidden-proj {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.97);
+    position: absolute;
+    visibility: hidden;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeInUp 0.8s ease both; }
+  .fade-in-2 { animation: fadeInUp 0.8s 0.15s ease both; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Featured badge */
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  .featured-badge {
+    background: linear-gradient(90deg, #00f0ff, #7df4ff, #00f0ff);
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+</style>
+</head>
+<body class="font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- TopNavBar -->
+<nav class="w-full fixed top-0 left-0 z-50 bg-surface/80 backdrop-blur-md border-b border-white/10">
+  <div class="flex justify-between items-center px-gutter py-stack-sm max-w-container-max mx-auto">
+    <a class="font-headline-md text-headline-md tracking-tighter text-on-surface hover:opacity-80 transition-opacity" href="index.html">CREATIVE.DEV</a>
+    <nav class="hidden md:flex gap-stack-md items-center">
+      <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md" href="index.html">Home</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md" href="about.html">About</a>
+      <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md" href="projects.html">Projects</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md" href="contact.html">Contact</a>
+      <a href="contact.html" class="font-label-sm text-label-sm bg-primary-container text-on-primary-container px-6 py-3 rounded hover:opacity-80 transition-opacity font-bold">Let's Talk</a>
+    </nav>
+    <button class="md:hidden text-on-surface" id="menu-toggle" aria-label="Toggle menu">
+      <span class="material-symbols-outlined" id="menu-icon">menu</span>
+    </button>
+  </div>
+  <div id="mobile-menu" class="md:hidden border-t border-white/10 bg-surface/95 backdrop-blur-md">
+    <div class="flex flex-col px-gutter py-4 gap-4">
+      <a class="font-body-md text-on-surface-variant" href="index.html">Home</a>
+      <a class="font-body-md text-on-surface-variant" href="about.html">About</a>
+      <a class="font-body-md text-primary font-bold" href="projects.html">Projects</a>
+      <a class="font-body-md text-on-surface-variant" href="contact.html">Contact</a>
+      <a href="contact.html" class="bg-primary-container text-[#0A0A0A] font-label-sm text-label-sm px-6 py-3 rounded font-bold text-center mt-2">Let's Talk</a>
+    </div>
+  </div>
+</nav>
+
+<main class="pt-[100px]">
+
+  <!-- Page Header -->
+  <section class="max-w-container-max mx-auto px-gutter py-stack-lg mt-stack-md mb-stack-lg">
+    <div class="max-w-3xl">
+      <span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest fade-in">Selected Work</span>
+      <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mt-3 mb-stack-sm fade-in">
+        Galeri <span class="text-primary-container">Proyek</span>
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant fade-in-2">
+        Proyek-proyek sedang dalam proses pengerjaan dan akan segera hadir. Nantikan karya terbaik!
+      </p>
+    </div>
+  </section>
+
+  <!-- Projects Container -->
+  <section class="max-w-container-max mx-auto px-gutter pb-section-gap">
+    <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-md">
+      <!-- Projects will be injected here via JavaScript -->
+    </div>
+  </section>
+
+
+
+
+  <!-- CTA Section -->
+  <section class="max-w-container-max mx-auto px-gutter pb-section-gap">
+    <div class="bg-surface-container border border-white/10 rounded-xl p-stack-lg flex flex-col items-center text-center relative overflow-hidden group hover:border-primary-container/30 transition-colors">
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern height="40" id="grid-pattern-proj" patternUnits="userSpaceOnUse" width="40">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-width="0.5"></path>
+            </pattern>
+          </defs>
+          <rect fill="url(#grid-pattern-proj)" height="100%" width="100%"></rect>
+        </svg>
+      </div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl pointer-events-none group-hover:bg-primary-container/10 transition-all duration-700"></div>
+      <h2 class="font-headline-md text-headline-md text-on-surface mb-4 z-10">Punya Proyek yang Menarik?</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8 z-10">
+        Mari diskusikan bagaimana saya bisa membantu mewujudkan visi Anda menjadi produk digital yang luar biasa.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 z-10">
+        <a class="font-label-sm text-label-sm bg-primary-container text-on-primary-container px-8 py-4 rounded font-bold hover:opacity-90 hover:scale-105 transition-all" href="contact.html">
+          Mulai Percakapan
+        </a>
+        <a class="font-label-sm text-label-sm border border-white/30 text-on-surface px-8 py-4 rounded hover:border-primary-container hover:text-primary-container transition-colors" href="about.html">
+          Tentang Saya
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full border-t border-white/10 bg-surface-container">
+  <div class="flex flex-col md:flex-row justify-between items-center px-gutter py-stack-lg max-w-container-max mx-auto gap-stack-md">
+    <!-- [EDIT DI SINI]: Nama di Footer -->
+    <div class="font-headline-md text-headline-md text-on-surface">CREATIVE.DEV</div>
+    <div class="flex gap-6">
+      <!-- [EDIT DI SINI]: Ganti href="#" dengan link sosial media Anda -->
+      <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors" href="#">LinkedIn</a>
+      <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors" href="#">GitHub</a>
+      <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors" href="#">Twitter</a>
+      <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors" href="contact.html">Email</a>
+    </div>
+    <!-- [EDIT DI SINI]: Copyright Text -->
+    <div class="font-label-sm text-label-sm text-on-secondary-container">© 2024 Creative Professional. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="data/projects.js"></script>
+<script>
+  // Render Projects
+  const container = document.getElementById('projects-container');
+  if (typeof myProjects === 'undefined' || myProjects.length === 0) {
+    // Show coming soon if empty
+    container.classList.remove('grid', 'md:grid-cols-2', 'lg:grid-cols-3');
+    container.innerHTML = `
+      <div class="relative rounded-xl border border-dashed border-white/20 bg-surface-container overflow-hidden group hover:border-primary-container/40 transition-colors duration-500 mb-stack-md w-full">
+        <div class="absolute inset-0 opacity-[0.04] pointer-events-none">
+          <svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern height="40" id="cs-grid-main" patternUnits="userSpaceOnUse" width="40">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00f0ff" stroke-width="1"></path>
+              </pattern>
+            </defs>
+            <rect fill="url(#cs-grid-main)" height="100%" width="100%"></rect>
+          </svg>
+        </div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary-container/5 rounded-full blur-[80px] pointer-events-none group-hover:bg-primary-container/8 transition-all duration-700"></div>
+        <div class="relative z-10 flex flex-col items-center justify-center py-32 px-8 text-center">
+          <div class="relative mb-8">
+            <div class="w-24 h-24 rounded-full border border-primary-container/20 bg-primary-container/5 flex items-center justify-center group-hover:border-primary-container/50 transition-all duration-500">
+              <span class="material-symbols-outlined text-primary-container text-[44px]">rocket_launch</span>
+            </div>
+            <div class="absolute inset-[-12px] rounded-full border border-dashed border-primary-container/20 animate-spin" style="animation-duration: 12s;"></div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-sm bg-surface-dim border border-white/10 font-label-sm text-label-sm text-primary-container">
+            <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse inline-block"></span>
+            Dalam Pengerjaan
+          </div>
+          <h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-4">
+            Coming <span class="text-primary-container">Soon</span>
+          </h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-10">
+            Belum ada proyek yang ditambahkan. Buka file data/projects.js untuk mulai menambahkan karya Anda!
+          </p>
+        </div>
+      </div>
+    `;
+  } else {
+    // Render from array
+    container.innerHTML = myProjects.map(proj => `
+      <div class="bg-surface-container rounded-xl border border-white/10 overflow-hidden group hover-lift flex flex-col h-full reveal">
+        <div class="relative aspect-[4/3] overflow-hidden bg-surface-dim">
+          <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover proj-img" loading="lazy" />
+          <div class="absolute top-4 left-4 bg-surface-dim/80 backdrop-blur-md px-3 py-1.5 rounded font-label-sm text-label-sm text-on-surface border border-white/10 uppercase tracking-widest">
+            ${proj.category}
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-headline-md text-[20px] text-on-surface mb-3 group-hover:text-primary-container transition-colors">${proj.title}</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">
+            ${proj.description}
+          </p>
+          <a href="${proj.link}" class="inline-flex items-center gap-2 font-label-sm text-label-sm text-on-surface hover:text-primary-container transition-colors mt-auto">
+            Lihat Proyek
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    menuIcon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  // Observe elements
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.hover-lift').forEach(el => {
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      observer.observe(el);
+    });
+  }, 100);
+</script>
+</body>
+</html>
