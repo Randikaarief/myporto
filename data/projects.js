@@ -1,12 +1,13 @@
 const myProjects = [
-  /*
+ 
     {
-      title: "Nama Proyek 1",
-      category: "Kategori", // Contoh: 'Desain', 'Fotografi', 'Ilustrasi', 'Branding', dll.
-      image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=800&auto=format&fit=crop", // Ganti dengan link gambar proyek Anda
-      description: "Deskripsi singkat tentang proyek ini, apa yang dikerjakan, dan hasil yang dicapai.",
-      link: "#" // Link menuju detail proyek atau live website
+       title: "KASIR SEDERHANA",
+    category: "APK/WEB", // Contoh: 'Desain', 'Fotografi', 'Ilustrasi', 'Branding', dll.
+    image: "kasir.png", // Ganti dengan link gambar proyek Anda
+    description: "Sebuah aplikasi kasir berbasis web yang dirancang untuk mempermudah proses transaksi dan manajemen inventaris toko elektronik. Dibangun dengan antarmuka dark mode yang bersih dan modern untuk mengurangi kelelahan mata pengguna, serta memastikan proses checkout berjalan cepat dan efisien. Aplikasi ini mencakup fitur pencarian produk real-time, manajemen keranjang, pencatatan stok masuk, hingga pembuatan laporan penjualan otomatis.",
+    link: "https://kasir-one-nu.vercel.app" // Link menuju detail proyek atau live website
     },
+  /*
     {
       title: "Nama Proyek 2",
       category: "Kategori",
