@@ -363,10 +363,133 @@
     drawList('ALL');
   }
 
+  function initStudioSlideshow(allProjects) {
+    const track = document.getElementById('studio-slides-track');
+    const dotsWrap = document.getElementById('studio-dots');
+    const counterEl = document.getElementById('studio-counter');
+    const stage = document.getElementById('studio-slideshow');
+    const prevBtn = document.getElementById('studio-prev');
+    const nextBtn = document.getElementById('studio-next');
+
+    if (!track || allProjects.length === 0) return;
+
+    let current = 0;
+    let timer = null;
+
+    track.innerHTML = allProjects
+      .map((proj, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const safeImg = proj.image || 'kasir.png';
+        return `
+          <button type="button" onclick="openProjectDialog(${idx})"
+            data-slide="${idx}"
+            aria-label="Lihat detail ${proj.title || 'Project'}"
+            class="studio-slide absolute inset-0 w-full h-full text-left cursor-pointer transition-all duration-700 ${
+              idx === 0 ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0 pointer-events-none'
+            }">
+            <img src="${safeImg}" alt="${proj.title || 'Project'}" loading="lazy"
+              onerror="this.onerror=null;this.src='kasir.png';"
+              class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-tr from-[#080808] via-[#080808]/65 to-transparent flex flex-col justify-end p-4">
+              <span class="font-mono-label text-[10px] text-red-500">PROJECT ${num} · ${proj.category || 'BUILD'}</span>
+              <p class="font-display text-xl sm:text-2xl text-white uppercase leading-tight mt-0.5 line-clamp-1">
+                ${proj.title || 'WE BUILD DIGITAL EXPERIENCES'}
+              </p>
+            </div>
+          </button>
+        `;
+      })
+      .join('');
+
+    const slides = track.querySelectorAll('.studio-slide');
+
+    function updateDots() {
+      if (!dotsWrap) return;
+      dotsWrap.innerHTML = allProjects
+        .map(
+          (_, idx) => `
+          <button type="button" data-dot="${idx}" aria-label="Slide proyek ${idx + 1}"
+            class="h-1.5 rounded-full transition-all cursor-pointer ${
+              idx === current ? 'w-5 bg-red-500' : 'w-1.5 bg-neutral-600 hover:bg-neutral-400'
+            }"></button>
+        `
+        )
+        .join('');
+
+      dotsWrap.querySelectorAll('[data-dot]').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          goTo(Number(dot.dataset.dot));
+          restartAuto();
+        });
+      });
+    }
+
+    function goTo(nextIdx) {
+      current = (nextIdx + allProjects.length) % allProjects.length;
+      slides.forEach((slide, idx) => {
+        if (idx === current) {
+          slide.classList.remove('opacity-0', 'scale-105', 'z-0', 'pointer-events-none');
+          slide.classList.add('opacity-100', 'scale-100', 'z-10');
+        } else {
+          slide.classList.remove('opacity-100', 'scale-100', 'z-10');
+          slide.classList.add('opacity-0', 'scale-105', 'z-0', 'pointer-events-none');
+        }
+      });
+      if (counterEl) {
+        const cur = String(current + 1).padStart(2, '0');
+        const tot = String(allProjects.length).padStart(2, '0');
+        counterEl.textContent = `${cur}/${tot}`;
+      }
+      updateDots();
+    }
+
+    function startAuto() {
+      if (prefersReduced || allProjects.length <= 1 || timer) return;
+      timer = setInterval(() => goTo(current + 1), 3600);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function restartAuto() {
+      stopAuto();
+      startAuto();
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        goTo(current - 1);
+        restartAuto();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        goTo(current + 1);
+        restartAuto();
+      });
+    }
+
+    if (stage) {
+      stage.addEventListener('pointerenter', stopAuto);
+      stage.addEventListener('pointerleave', startAuto);
+      stage.addEventListener('focusin', stopAuto);
+      stage.addEventListener('focusout', startAuto);
+    }
+
+    goTo(0);
+    startAuto();
+  }
+
   // Automatically load data/projects.js with cache-busting so edits show immediately on normal refresh
   const needsProjects =
     document.getElementById('featured-projects-container') ||
-    document.getElementById('projects-container');
+    document.getElementById('projects-container') ||
+    document.getElementById('studio-slides-track');
 
   if (needsProjects) {
     const dataScript = document.createElement('script');
@@ -375,6 +498,7 @@
       const list = typeof myProjects !== 'undefined' && Array.isArray(myProjects) ? myProjects : [];
       renderHomeProjects(list);
       renderArchiveProjects(list);
+      initStudioSlideshow(list);
     };
     dataScript.onerror = () => {
       renderHomeProjects([]);

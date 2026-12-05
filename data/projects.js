@@ -107,4 +107,35 @@ const myProjects = [
     ],
     link: "https://boockstore.vercel.app/"
   },
+  {
+    title: "SOAL CERDAS",
+    category: "AI WEB APPLICATION",
+    year: "2026",
+    role: "Full-Stack Web Developer",
+    image: "soalcerdas.png",
+    description: "Aplikasi web generator soal ujian otomatis berbasis AI yang mengubah materi ajar dalam bentuk teks atau dokumen PDF menjadi paket soal pilihan ganda dan esai lengkap dengan kunci jawaban menggunakan Google Gemini API.",
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Google Gemini API", "pdf-parse"],
+    highlights: [
+      "Input materi fleksibel melalui tempel teks langsung atau unggah PDF (drag-and-drop) yang diekstrak di sisi server menggunakan pdf-parse",
+      "Integrasi Google Gemini API (@google/generative-ai) melalui endpoint Next.js API Route (/api/generate) dengan keluaran JSON terstruktur",
+      "Kustomisasi parameter soal meliputi jumlah pilihan ganda dan esai, tingkat kesulitan (Mudah, Sedang, Sulit, HOTS), jenjang/kelas, bahasa soal (Indonesia/Inggris), serta instruksi tambahan",
+      "Tampilan pratinjau soal interaktif lengkap dengan penanda jawaban benar, kunci jawaban esai, dan fitur ekspor hasil ke format JSON"
+    ],
+    link: "https://soalcerdas-six.vercel.app/"
+  },
+  {
+    title: "Aplikasi Zakat, Infaq & Qurban",
+    category: "UI/UX DESIGN",
+    year: "2025",
+    role: "UI/UX Designer",
+    image: "zakat.png",
+    description: "Perancangan antarmuka dan pengalaman pengguna (UI/UX) untuk aplikasi filantropi digital yang memudahkan masyarakat dalam menunaikan Zakat, Infaq, dan Qurban. Desain difokuskan pada alur donasi yang ringkas, kejelasan informasi program, serta tampilan visual yang bersih untuk membangun kepercayaan pengguna.",
+    techStack: ["Figma"],
+    highlights: [
+      "Perancangan alur pengguna (user flow) yang sederhana dan cepat untuk layanan utama Zakat, Infaq, dan Qurban",
+      "Penyusunan hierarki visual dan tata letak transaksi yang jelas guna meminimalkan hambatan saat pengguna berdonasi",
+      "Pembuatan sistem komponen UI yang konsisten beserta prototipe interaktif untuk pengujian alur aplikasi"
+    ],
+    link: "https://www.figma.com/design/emJtHwIS8Lobu9QYiwlleh/Untitled--Copy-?node-id=0-1&t=rOnU6RSc86XPwueA-1"
+  },
 ];

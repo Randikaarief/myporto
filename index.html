@@ -477,27 +477,44 @@
           </div>
         </div>
 
-        <!-- Right Device Mockup Showcase (Reference 1 bottom-right laptop accent) -->
+        <!-- Right Device Mockup Showcase (Auto Slideshow of All Projects) -->
         <div class="lg:col-span-4">
-          <div class="bg-[#111111] border border-white/10 rounded-lg p-3 shadow-2xl relative overflow-hidden group">
+          <div id="studio-slideshow"
+            class="bg-[#111111] border border-white/10 rounded-lg p-3 shadow-2xl relative overflow-hidden group">
             <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-white/10">
               <div class="flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-red-500"></span>
                 <span class="w-2 h-2 rounded-full bg-neutral-600"></span>
                 <span class="w-2 h-2 rounded-full bg-neutral-600"></span>
               </div>
-              <span class="font-mono-label text-[10px] text-neutral-500">RNDY.STUDIO</span>
-            </div>
-            <div class="relative rounded overflow-hidden aspect-[16/10] bg-[#0a0a0a]">
-              <img src="kasir.png" alt="Preview Aplikasi Kasir Sederhana" width="1903" height="899" loading="lazy"
-                class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-tr from-[#080808] via-[#080808]/60 to-transparent flex flex-col justify-end p-4">
-                <span class="font-mono-label text-[10px] text-red-500">LATEST BUILD</span>
-                <p class="font-display text-xl sm:text-2xl text-white uppercase leading-tight mt-0.5">
-                  WE BUILD DIGITAL EXPERIENCES
-                </p>
+              <div class="flex items-center gap-2">
+                <span id="studio-counter" class="font-mono-label text-[10px] text-red-400">01/01</span>
+                <span class="font-mono-label text-[10px] text-neutral-500">RNDY.STUDIO</span>
               </div>
             </div>
+
+            <div class="relative rounded overflow-hidden aspect-[16/10] bg-[#0a0a0a]">
+              <!-- Slides injected dynamically from data/projects.js -->
+              <div id="studio-slides-track" class="relative w-full h-full">
+                <img src="kasir.png" alt="Preview Proyek" width="1903" height="899" loading="lazy"
+                  class="w-full h-full object-cover opacity-80" />
+              </div>
+
+              <!-- Prev / Next subtle controls -->
+              <div class="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                <button id="studio-prev" type="button" aria-label="Proyek sebelumnya"
+                  class="w-7 h-7 rounded-full bg-[#080808]/80 border border-white/15 hover:border-red-500 text-white flex items-center justify-center transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                </button>
+                <button id="studio-next" type="button" aria-label="Proyek berikutnya"
+                  class="w-7 h-7 rounded-full bg-[#080808]/80 border border-white/15 hover:border-red-500 text-white flex items-center justify-center transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slide dot indicators -->
+            <div id="studio-dots" class="flex items-center justify-center gap-1.5 pt-2.5"></div>
           </div>
         </div>
 
