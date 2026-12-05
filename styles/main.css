@@ -1,0 +1,439 @@
+/* ==========================================================================
+   RNDY PORTFOLIO — Editorial Crimson Design System
+   Modern CSS: oklch(), CSS Nesting, View Transitions, Scroll-driven/Reduced Motion
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --bg-obsidian: #080808;
+  --bg-surface: #101010;
+  --bg-surface-elevated: #171717;
+  --bg-surface-hover: #1f1f1f;
+
+  --crimson-primary: oklch(0.577 0.225 26);
+  --crimson-bright: oklch(0.64 0.23 25);
+  --crimson-deep: oklch(0.32 0.12 24);
+  --crimson-glow: rgba(220, 38, 38, 0.22);
+
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-crimson: rgba(220, 38, 38, 0.35);
+
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-serif-accent: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crimson-primary);
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--crimson-bright);
+  outline-offset: 3px;
+}
+
+/* Editorial Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Giant Background PORTFOLIO Wordmark (Hero centerpiece with Container Query sizing) */
+.hero-wordmark-wrap {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 23.2cqw, 18.75rem);
+  line-height: 0.82;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient(
+    180deg,
+    #ef233c 0%,
+    #b91c1c 58%,
+    rgba(127, 29, 29, 0.35) 90%,
+    rgba(8, 8, 8, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 42px rgba(220, 38, 38, 0.2));
+  transform: scaleY(1.12);
+  transform-origin: top center;
+}
+
+.hero-wordmark-outline {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 23.2cqw, 18.75rem);
+  line-height: 0.82;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(239, 68, 68, 0.14);
+  transform: scaleY(1.12);
+  transform-origin: top center;
+}
+
+/* Transparent Portrait Bottom-Edge Fade + Cinematic Rim Glow */
+.hero-portrait-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 76%,
+    rgba(0, 0, 0, 0.75) 89%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 76%,
+    rgba(0, 0, 0, 0.75) 89%,
+    transparent 100%
+  );
+  filter: contrast(1.06) saturate(1.05)
+    drop-shadow(0 0 26px rgba(220, 38, 38, 0.24))
+    drop-shadow(0 20px 38px rgba(0, 0, 0, 0.9));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s ease;
+}
+
+.hero-portrait-stage:hover .hero-portrait-mask {
+  transform: scale(1.028);
+  filter: contrast(1.09) saturate(1.08)
+    drop-shadow(0 0 38px rgba(239, 68, 68, 0.42))
+    drop-shadow(0 24px 44px rgba(0, 0, 0, 0.95));
+}
+
+/* Portrait Living Float & Parallax Layers */
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes aura-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-portrait-float {
+  animation: portrait-float 6s ease-in-out infinite;
+}
+
+.hero-aura-pulse {
+  animation: aura-breathe 5s ease-in-out infinite;
+}
+
+.hero-orbit-ring {
+  animation: slow-orbit 32s linear infinite;
+}
+
+.hero-parallax-fg {
+  transform: translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 10px), 0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-parallax-bg {
+  transform: translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -8px), 0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-spotlight {
+  background: radial-gradient(
+    480px circle at var(--spot-x, 52%) var(--spot-y, 42%),
+    rgba(220, 38, 38, 0.16),
+    transparent 65%
+  );
+  transition: opacity 0.4s ease;
+}
+
+/* Subtle diagonal sheen sweep on hover for project images */
+.img-sheen {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.12) 48%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+/* Editorial Hairline Divider */
+.editorial-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14) 15%,
+    rgba(255, 255, 255, 0.14) 85%,
+    transparent
+  );
+}
+
+/* Availability Pulse Dot */
+@keyframes crimson-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+  }
+}
+
+.pulse-dot-crimson {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #ef4444;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: crimson-pulse 2.2s ease-in-out infinite;
+}
+
+/* Mobile Menu Drawer */
+#mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.3s ease;
+
+  &.open {
+    max-height: 360px;
+    opacity: 1;
+  }
+}
+
+/* Editorial Cards & Hover */
+.editorial-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-crimson);
+    box-shadow: 0 18px 45px rgba(220, 38, 38, 0.08);
+  }
+}
+
+.skill-chip {
+  background-color: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #e5e5e5;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    border-color: rgba(239, 68, 68, 0.65);
+    background-color: rgba(220, 38, 38, 0.08);
+    color: #ffffff;
+  }
+}
+
+/* Crimson Quote Card (Reference 1) */
+.quote-crimson-card {
+  background: radial-gradient(circle at 85% 20%, rgba(220, 38, 38, 0.38) 0%, transparent 55%),
+    linear-gradient(155deg, #691016 0%, #2b070a 52%, #0e0a0a 100%);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+/* Subtle Grid Texture */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Native <dialog> Case Study Modal */
+dialog.project-dialog {
+  margin: auto;
+  max-width: min(860px, calc(100vw - 2rem));
+  width: 100%;
+  max-height: calc(100dvh - 2rem);
+  background-color: #111111;
+  color: var(--text-primary);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 0.75rem;
+  padding: 0;
+  overflow-y: auto;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 60px rgba(220, 38, 38, 0.14);
+
+  &::backdrop {
+    background: rgba(4, 4, 4, 0.82);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Entrance animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-enter {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.anim-delay-2 {
+  animation-delay: 0.18s;
+}
+
+.anim-delay-3 {
+  animation-delay: 0.28s;
+}
+
+/* Respect user reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pulse-dot-crimson,
+  .anim-enter,
+  .hero-portrait-float,
+  .hero-aura-pulse,
+  .hero-orbit-ring {
+    animation: none !important;
+  }
+  .hero-parallax-fg,
+  .hero-parallax-bg {
+    transform: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .editorial-card,
+  .hero-portrait-mask,
+  #mobile-menu {
+    transition: none !important;
+  }
+}

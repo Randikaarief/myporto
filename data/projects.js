@@ -1,26 +1,110 @@
+/**
+ * PANDUAN TAMBAH PROYEK OTOMATIS:
+ * Cukup tambahkan objek baru di dalam array `myProjects` di bawah ini.
+ * Halaman Beranda (3 proyek teratas) & Galeri Proyek (semua proyek + filter kategori)
+ * akan otomatis memperbarui tampilan, penomoran (01, 02, ...), dan modal detail.
+ *
+ * Template cepat:
+ * {
+ *   title: "NAMA PROYEK",
+ *   category: "KATEGORI",
+ *   year: "2026",
+ *   role: "Peran Anda",
+ *   image: "nama-gambar.png",
+ *   description: "Deskripsi proyek...",
+ *   techStack: ["React JS", "Tailwind CSS"],
+ *   highlights: ["Poin keunggulan 1", "Poin keunggulan 2"],
+ *   link: "https://..." // isi "#" jika belum ada link live
+ * }
+ */
 const myProjects = [
- 
-    {
-       title: "KASIR SEDERHANA",
-    category: "APK/WEB", // Contoh: 'Desain', 'Fotografi', 'Ilustrasi', 'Branding', dll.
-    image: "icon.png", // Ganti dengan link gambar proyek Anda
-    description: "Sebuah aplikasi kasir berbasis web yang dirancang untuk mempermudah proses transaksi dan manajemen inventaris toko elektronik. Dibangun dengan antarmuka dark mode yang bersih dan modern untuk mengurangi kelelahan mata pengguna, serta memastikan proses checkout berjalan cepat dan efisien. Aplikasi ini mencakup fitur pencarian produk real-time, manajemen keranjang, pencatatan stok masuk, hingga pembuatan laporan penjualan otomatis.",
-    link: "https://kasir-one-nu.vercel.app" // Link menuju detail proyek atau live website
-    },
-  /*
-    {
-      title: "Nama Proyek 2",
-      category: "Kategori",
-      image: "https://images.unsplash.com/photo-1542744094-24638eff58bb?q=80&w=800&auto=format&fit=crop",
-      description: "Deskripsi singkat tentang proyek ini, apa yang dikerjakan, dan hasil yang dicapai.",
-      link: "#"
-    },
-    {
-      title: "Nama Proyek 3",
-      category: "Kategori",
-      image: "https://images.unsplash.com/photo-1493514789931-586cb221d7a7?q=80&w=800&auto=format&fit=crop",
-      description: "Deskripsi singkat tentang proyek ini, apa yang dikerjakan, dan hasil yang dicapai.",
-      link: "#"
-    }
-    */
+  {
+    "title": "Kembar Jaya Elektronik — Aplikasi Kasir (POS)",
+    "category": "Mobile & Web Application",
+    "year": "2026",
+    "role": "Frontend & Mobile Developer",
+    "image": "kasir.png",
+    "description": "Aplikasi Point of Sale (POS) dan manajemen stok lintas platform (Web & Android APK) untuk toko Kembar Jaya Elektronik. Mendukung transaksi kasir dengan perhitungan kembalian otomatis, pengelompokan produk per kategori, pencatatan stok masuk cepat, laporan barang keluar per rentang tanggal, serta backup & restore data JSON offline lewat WhatsApp atau file.",
+    "techStack": [
+      "React 19",
+      "Vite 8",
+      "Tailwind CSS 4",
+      "Lucide React",
+      "Capacitor 8",
+      "Android (Gradle)",
+      "LocalStorage"
+    ],
+    "highlights": [
+      "Kasir (POS) lengkap dengan pencarian produk, pengelompokan & filter kategori, toggle tampilan Grid/List, multi metode pembayaran (Tunai, QRIS, Transfer, Debit/Kredit), hitung kembalian otomatis, dan struk digital",
+      "Manajemen barang & stok dengan fitur Quick Stock In langsung dari kartu produk, riwayat barang masuk, serta peringatan otomatis untuk stok menipis",
+      "Laporan penjualan & rekap barang keluar dengan filter periode (Hari Ini, 7 Hari Terakhir, Bulan Ini, rentang tanggal custom, Semua Waktu) serta rincian nota per transaksi",
+      "Backup & Restore data JSON secara offline melalui menu Kirim/Terima Data (share langsung ke WhatsApp, salin-tempel teks, atau file .json)"
+    ],
+    "link": "https://kasir-one-nu.vercel.app",
+  },
+  {
+    "title": "DompetKu — Personal Financial Manager",
+    "category": "Mobile & Web Application",
+    "year": "2026",
+    "role": "Frontend & Mobile Developer",
+    "image": "nabung.png",
+    "description": "Aplikasi pengelola keuangan pribadi lintas platform (Web & Android APK) untuk mencatat pemasukan dan pengeluaran harian, mengatur batas anggaran bulanan per kategori, memantau target tabungan, serta menganalisis laporan arus kas secara privat di penyimpanan lokal perangkat.",
+    "techStack": [
+      "React 19",
+      "React Router 7",
+      "Vite 8",
+      "CSS3",
+      "Recharts",
+      "Capacitor 8",
+      "Android (Gradle)",
+      "LocalStorage"
+    ],
+    "highlights": [
+      "Dashboard real-time dengan sapaan otomatis sesuai waktu, sensor privasi saldo, dan ringkasan arus kas bulanan",
+      "Pencatatan transaksi pemasukan/pengeluaran per kategori lengkap dengan fitur pencarian dan filter riwayat",
+      "Manajemen anggaran bulanan per kategori dan target tabungan dengan indikator progres serta peringatan batas",
+      "Laporan visualisasi grafik interaktif bulanan (Recharts) serta fitur backup & restore data JSON secara offline"
+    ],
+    "link": "https://personal-finansial-manager.vercel.app"
+  },
+  {
+    "title": "CITA SISWA — Platform Beasiswa & Prestasi",
+    "category": "Web Application",
+    "year": "2026",
+    "role": "Frontend & UI/UX Developer",
+    "image": "citasiswa.png",
+    "description": "Platform web terpadu untuk membantu siswa (khususnya program Beasiswa Desa Jarak, Kediri) menemukan informasi beasiswa dan lomba, memantau riwayat pendaftaran, serta mengajukan review berkas CV dan esai PDF secara privat bersama mentor atau alumni.",
+    "techStack": [
+      "Laravel 12",
+      "PHP 8.2",
+      "Blade",
+      "Tailwind CSS",
+      "Vite",
+      "SQLite",
+      "Vercel"
+    ],
+    "highlights": [
+      "Katalog beasiswa dan lomba dengan filter kriteria serta pelacakan klik ke situs resmi penyelenggara",
+      "Fitur unggah berkas CV/esai (PDF maks. 2 MB) dan pengajuan review langsung ke mentor atau alumni",
+      "Sistem multi-role (Siswa, Mentor, Admin) dengan dashboard dan panel manajemen masing-masing",
+      "Pelacakan kampanye UTM, analitik funnel pelamar, notifikasi, dan verifikasi email siswa"
+    ],
+    "link": "https://citasiswa.my.id"
+  },
+  {
+    title: "BOOKSTOREKITA",
+    category: "WEB APPLICATION",
+    year: "2026",
+    role: "UI/UX & Frontend Developer",
+    image: "bookstorekita.png",
+    description: "Aplikasi web toko buku online dengan konsep antarmuka editorial modern yang memudahkan pengguna menemukan dan membeli buku. Dilengkapi katalog interaktif dengan pencarian judul maupun penulis, filter genre terpusat, keranjang belanja, proses checkout beserta riwayat status pesanan, serta panel admin untuk pengelolaan inventaris dan transaksi.",
+    techStack: ["Laravel 12", "Tailwind CSS v4", "Filament 3", "Vite", "SQLite"],
+    highlights: [
+      "Katalog buku responsif dengan pencarian judul/penulis, filter kategori genre, serta mini-cart popover langsung pada floating navbar",
+      "Alur belanja end-to-end mulai dari halaman detail buku, pengelolaan keranjang (tambah, ubah jumlah, hapus), checkout, hingga pelacakan status pesanan",
+      "Sistem autentikasi pengguna untuk memisahkan akses pembeli dan administrator secara aman",
+      "Dashboard admin berbasis Filament untuk mengelola katalog buku, genre, data pengguna, serta pembaruan status pesanan"
+    ],
+    link: "https://boockstore.vercel.app/"
+  },
 ];

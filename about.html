@@ -1,462 +1,353 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html class="dark" lang="id">
 
 <head>
   <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
-  <title>Tentang Saya - RNDYPORTO</title>
+  <title>Tentang Saya — RNDY PORTFOLIO</title>
   <meta name="description"
-    content="Pelajari lebih lanjut tentang perjalanan profesional, keahlian, dan filosofi kerja saya." />
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    content="Pelajari lebih lanjut tentang perjalanan profesional, keahlian, dan filosofi kerja Randika Arief Fadilah." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
     rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
-    rel="stylesheet" />
-  <script id="tailwind-config">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
     tailwind.config = {
-      darkMode: "class",
+      darkMode: 'class',
       theme: {
         extend: {
-          "colors": {
-            "surface-tint": "#00dbe9", "on-tertiary": "#313030",
-            "on-secondary-fixed-variant": "#474646", "on-secondary-container": "#bab8b7",
-            "on-error": "#690005", "inverse-primary": "#006970",
-            "on-tertiary-fixed-variant": "#474746", "surface-variant": "#333535",
-            "surface-dim": "#121414", "surface-container-high": "#282a2b",
-            "tertiary": "#f8f5f5", "on-background": "#e2e2e2",
-            "on-secondary": "#313030", "on-primary-fixed-variant": "#004f54",
-            "primary": "#dbfcff", "tertiary-fixed": "#e5e2e1",
-            "surface-container-lowest": "#0c0f0f", "inverse-on-surface": "#2f3131",
-            "secondary": "#c9c6c5", "surface": "#121414",
-            "outline-variant": "#3b494b", "error": "#ffb4ab",
-            "primary-fixed": "#7df4ff", "on-tertiary-container": "#5f5e5e",
-            "on-primary-container": "#006970", "inverse-surface": "#e2e2e2",
-            "on-error-container": "#ffdad6", "surface-container": "#1e2020",
-            "primary-fixed-dim": "#00dbe9", "background": "#121414",
-            "secondary-fixed": "#e5e2e1", "surface-container-low": "#1a1c1c",
-            "on-surface-variant": "#b9cacb", "secondary-fixed-dim": "#c9c6c5",
-            "on-primary-fixed": "#002022", "tertiary-container": "#dcd9d8",
-            "surface-container-highest": "#333535", "on-tertiary-fixed": "#1c1b1b",
-            "error-container": "#93000a", "primary-container": "#00f0ff",
-            "surface-bright": "#38393a", "secondary-container": "#4a4949",
-            "on-primary": "#00363a", "on-surface": "#e2e2e2",
-            "outline": "#849495", "on-secondary-fixed": "#1c1b1b",
-            "tertiary-fixed-dim": "#c8c6c5"
+          colors: {
+            obsidian: '#080808',
+            surface: '#101010',
           },
-          "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
-          "spacing": {
-            "stack-md": "32px", "stack-lg": "64px", "gutter": "32px",
-            "stack-sm": "16px", "container-max": "1280px", "section-gap": "120px", "unit": "8px"
-          },
-          "fontFamily": {
-            "body-lg": ["Inter"], "body-md": ["Inter"],
-            "display-lg-mobile": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"],
-            "headline-md": ["Plus Jakarta Sans"], "label-sm": ["JetBrains Mono"]
-          },
-          "fontSize": {
-            "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
-            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-            "display-lg-mobile": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
-            "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
-            "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
-            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+          fontFamily: {
+            display: ['Anton', 'Impact', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           }
         }
       }
-    }
+    };
   </script>
+  <link rel="stylesheet" href="styles/main.css" />
   <style>
-    body {
-      background-color: #0A0A0A;
-      color: #e2e2e2;
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #0A0A0A;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #333535;
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #00f0ff;
-    }
-
-    #mobile-menu {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease, opacity 0.4s ease;
-      opacity: 0;
-    }
-
-    #mobile-menu.open {
-      max-height: 300px;
-      opacity: 1;
-    }
-
-    /* Skill tabs */
     .skill-panel {
       display: none;
     }
-
     .skill-panel.active {
       display: grid;
     }
-
     .tab-btn.active {
-      color: #00f0ff;
-      border-bottom: 2px solid #00f0ff;
-    }
-
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .page-title {
-      animation: fadeInUp 0.9s ease both;
-    }
-
-    .page-subtitle {
-      animation: fadeInUp 0.9s 0.15s ease both;
+      color: #ffffff;
+      border-bottom: 2px solid #dc2626;
     }
   </style>
 </head>
 
-<body class="antialiased font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+<body class="bg-obsidian text-neutral-100 min-h-screen flex flex-col selection:bg-red-600 selection:text-white">
 
-  <!-- TopNavBar -->
-  <nav
-    class="w-full fixed top-0 left-0 z-50 bg-surface/80 backdrop-blur-md border-b border-white/10 duration-300 ease-in-out">
-    <div class="flex justify-between items-center px-gutter py-stack-sm max-w-container-max mx-auto">
-      <a class="font-headline-md text-headline-md tracking-tighter text-on-surface hover:opacity-80 transition-opacity"
-        href="index.html">RNDY PORTOFOLIO</a>
-      <div class="hidden md:flex gap-8 items-center">
-        <a class="text-on-surface-variant hover:text-primary transition-colors" href="index.html">Home</a>
-        <a class="text-primary font-bold border-b-2 border-primary pb-1" href="about.html">About</a>
-        <a class="text-on-surface-variant hover:text-primary transition-colors" href="projects.html">Projects</a>
-        <a class="text-on-surface-variant hover:text-primary transition-colors" href="contact.html">Contact</a>
+  <!-- Floating Pill Navigation + Original Editorial Corners -->
+  <header class="w-full sticky top-0 z-50 pt-4 pb-2 pointer-events-none">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
+      <a href="index.html" class="pointer-events-auto group flex flex-col leading-none shrink-0">
+        <span class="font-mono-label text-[10px] text-red-500 tracking-[0.2em]">WEB DEVELOPER</span>
+        <span class="font-display text-2xl sm:text-[28px] tracking-tight text-white group-hover:text-red-500 transition-colors mt-0.5">
+          RNDY<span class="text-red-500">.</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama"
+        class="pointer-events-auto hidden lg:flex items-center gap-7 px-7 py-2.5 rounded-full bg-[#141416]/85 backdrop-blur-xl border border-white/15 shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
+        <a href="index.html" class="text-xs font-medium text-neutral-300 hover:text-white transition-colors">Home</a>
+        <a href="projects.html" class="text-xs font-medium text-neutral-300 hover:text-white transition-colors">Projects</a>
+        <a href="about.html" class="text-xs font-semibold text-white border-b-2 border-white pb-0.5 transition-colors">About</a>
+        <a href="about.html#skills" class="text-xs font-medium text-neutral-300 hover:text-white transition-colors">Skills</a>
+        <a href="contact.html" class="text-xs font-medium text-neutral-300 hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <div class="pointer-events-auto hidden lg:flex items-center gap-5 shrink-0">
+        <span class="inline-flex items-center gap-2 font-mono-label text-[11px] text-neutral-300">
+          <span class="pulse-dot-crimson" aria-hidden="true"></span>
+          AVAILABLE FOR FREELANCE
+        </span>
         <a href="contact.html"
-          class="font-label-sm text-label-sm bg-primary-container text-on-primary-container px-6 py-3 rounded hover:opacity-80 transition-opacity font-bold">Let's
-          Talk</a>
+          class="font-mono-label text-[11px] font-bold bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-sm transition-colors">
+          Let's Talk
+        </a>
       </div>
-      <button class="md:hidden text-on-surface" id="menu-toggle" aria-label="Toggle menu">
-        <span class="material-symbols-outlined" id="menu-icon">menu</span>
+
+      <button id="menu-toggle" type="button"
+        class="pointer-events-auto lg:hidden text-neutral-100 px-3 py-2 rounded-full bg-[#141416]/90 border border-white/15 hover:border-red-500/60 backdrop-blur-xl shadow-lg transition-colors flex items-center gap-1.5"
+        aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="text-xs font-medium">Menu</span>
+        <span class="material-symbols-outlined text-[20px]" id="menu-icon">menu</span>
       </button>
     </div>
-    <div id="mobile-menu" class="md:hidden border-t border-white/10 bg-surface/95 backdrop-blur-md">
-      <div class="flex flex-col px-gutter py-4 gap-4">
-        <a class="font-body-md text-on-surface-variant" href="index.html">Home</a>
-        <a class="font-body-md text-primary font-bold" href="about.html">About</a>
-        <a class="font-body-md text-on-surface-variant" href="projects.html">Projects</a>
-        <a class="font-body-md text-on-surface-variant" href="contact.html">Contact</a>
+
+    <div id="mobile-menu" class="lg:hidden pointer-events-auto mx-5 mt-2 rounded-2xl border border-white/15 bg-[#121214]/95 backdrop-blur-xl shadow-2xl">
+      <nav aria-label="Navigasi Mobile" class="flex flex-col px-6 py-5 gap-4">
+        <a href="index.html" class="text-sm text-neutral-300 hover:text-white">Home</a>
+        <a href="projects.html" class="text-sm text-neutral-300 hover:text-white">Projects</a>
+        <a href="about.html" class="text-sm text-white font-semibold">About</a>
+        <a href="about.html#skills" class="text-sm text-neutral-300 hover:text-white">Skills</a>
+        <a href="contact.html" class="text-sm text-neutral-300 hover:text-white">Contact</a>
         <a href="contact.html"
-          class="bg-primary-container text-[#0A0A0A] font-label-sm text-label-sm px-6 py-3 rounded font-bold text-center mt-2">Let's
-          Talk</a>
-      </div>
+          class="font-mono-label text-xs font-bold bg-red-600 hover:bg-red-500 text-white text-center py-3 rounded-sm mt-1 transition-colors">
+          Let's Talk
+        </a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- Main Content Canvas -->
-  <main
-    class="pt-[100px] px-gutter md:px-gutter lg:px-0 max-w-container-max mx-auto flex flex-col gap-section-gap pb-section-gap">
+  <main class="flex-grow max-w-7xl mx-auto w-full px-5 sm:px-8 py-14 sm:py-20 space-y-20">
 
-    <!-- Hero / Introduction -->
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center min-h-[60vh] mt-stack-lg">
-      <div class="md:col-span-7 flex flex-col gap-stack-md">
-        <span class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest page-title">About
-          Me</span>
-        <h1
-          class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface page-title">
-          Terus Mengembangkan<br />
-          <span class="text-primary-container">Kemampuan</span> dan Pengalaman.
+    <!-- About Hero -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5 anim-enter">
+        <span class="font-mono-label text-xs text-red-500 font-bold">01 — ABOUT ME</span>
+        <h1 class="font-display text-5xl sm:text-6xl xl:text-7xl text-white uppercase leading-[0.94]">
+          TERUS MENGEMBANGKAN <span class="text-red-500">KEMAMPUAN</span> &amp; PENGALAMAN.
         </h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl page-subtitle">
-          Sebagai <strong class="text-on-surface font-medium">seorang</strong> yang memiliki semangat untuk terus
-          belajar
-          dan berkembang, saya senang mengeksplorasi berbagai hal di bidang teknologi dan mengembangkan kemampuan
-          melalui berbagai proyek dan pengalaman baru.
+        <p class="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
+          Sebagai seseorang yang memiliki semangat tinggi untuk terus belajar dan berkembang, saya senang
+          mengeksplorasi teknologi web, antarmuka pengguna, dan pengolahan data melalui proyek nyata yang berdampak.
         </p>
-        <div class="flex gap-4 pt-4 page-subtitle">
-          <a class="font-label-sm text-label-sm border border-white/30 text-on-surface px-6 py-3 rounded flex items-center gap-2 hover:border-primary-container hover:text-primary-container transition-colors"
-            href="#experience">
-            Jelajahi Proyek
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="projects.html"
+            class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-mono-label text-xs font-bold px-5 py-3 rounded-sm transition-colors">
+            Lihat Proyek Saya
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+          <a href="#skills"
+            class="inline-flex items-center gap-2 border border-white/25 hover:border-red-500 text-neutral-200 font-mono-label text-xs px-5 py-3 rounded-sm transition-colors">
+            Keahlian &amp; Tools
             <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
           </a>
         </div>
       </div>
-      <div
-        class="md:col-span-5 relative h-[400px] w-full rounded-xl bg-[#1A1A1A] border border-white/10 overflow-hidden group page-subtitle">
-        <img
-          class="object-cover w-full h-full opacity-80 group-hover:opacity-100 transition-opacity duration-500 grayscale group-hover:grayscale-0"
-          src="pp.png" alt="Portrait profesional" />
-        <div
-          class="absolute inset-0 border border-primary-container/0 group-hover:border-primary-container/100 transition-colors duration-500 pointer-events-none z-10 rounded-xl">
+
+      <div class="lg:col-span-5 anim-enter anim-delay-1">
+        <div class="relative rounded-sm overflow-hidden border border-white/10 bg-[#101010] aspect-[4/3] group">
+          <img src="pp.png" alt="Portrait Randika Arief Fadilah" width="1448" height="1086"
+            fetchpriority="high" loading="eager"
+            class="w-full h-full object-cover object-[42%_20%] grayscale group-hover:grayscale-0 transition-all duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+            <span class="bg-[#080808]/85 border border-red-500/40 px-3 py-1 rounded-sm font-mono-label text-[10px] text-white">
+              RANDIKA ARIEF FADILAH
+            </span>
+            <span class="font-mono-label text-[10px] text-red-400">TECH ENTHUSIAST</span>
+          </div>
         </div>
-        <!-- Overlay label -->
-        <div
-          class="absolute bottom-4 left-4 font-label-sm text-label-sm text-on-surface bg-surface-dim/80 px-3 py-1 rounded backdrop-blur-sm border border-white/10">
-          Tech Enthusiast</div>
       </div>
     </section>
 
-    <!-- My Journey -->
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter" id="journey">
-      <div class="md:col-span-4">
-        <h2 class="font-headline-md text-headline-md text-on-surface sticky top-[120px]">Perjalanan Saya</h2>
+    <div class="editorial-divider"></div>
+
+    <!-- Journey & Philosophy -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal" id="journey">
+      <div class="lg:col-span-4">
+        <span class="font-mono-label text-[11px] text-red-500 font-bold">02 — MY JOURNEY</span>
+        <h2 class="font-display text-4xl text-white uppercase mt-2">PERJALANAN &amp; FILOSOFI</h2>
       </div>
-      <div class="md:col-span-8 flex flex-col gap-stack-md">
-        <div
-          class="bg-[#1A1A1A] p-stack-md rounded-xl border border-white/10 hover:border-primary-container/50 transition-colors reveal">
-          <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
-            Ketertarikan saya untuk <strong class="text-on-surface font-medium">mengeksplorasi hal-hal baru</strong>
-            bermula dari keinginan untuk menciptakan
-            karya yang berdampak. Sejak saat itu, saya terus mengasah kemampuan melalui berbagai pengalaman, baik dalam
-            lingkup akademis maupun profesional.
+      <div class="lg:col-span-8 space-y-6">
+        <div class="editorial-card rounded-sm p-6 sm:p-8 space-y-4">
+          <p class="text-base text-neutral-300 leading-relaxed">
+            Ketertarikan saya untuk <strong class="text-white">mengeksplorasi hal-hal baru</strong> bermula dari
+            keinginan untuk menciptakan karya digital yang benar-benar memecahkan masalah pengguna — seperti membangun
+            aplikasi kasir web yang cepat dan nyaman dipakai di layar gelap.
           </p>
-          <p class="font-body-lg text-body-lg text-on-surface-variant">
-            Filosofi saya sederhana: <strong class="text-primary-container font-normal">Belajar, Berkembang, dan Terus
-              Berkarya.</strong> Saya percaya bahwa setiap hasil karya bukan hanya soal keindahan, melainkan juga
-            seberapa baik ia dapat memecahkan masalah dan memberikan manfaat bagi penggunanya.
+          <p class="text-base text-neutral-300 leading-relaxed">
+            Filosofi saya sederhana: <strong class="text-red-500 font-semibold">Belajar, Berkembang, dan Terus Berkarya.</strong>
+            Setiap hasil karya bukan hanya soal estetika visual, melainkan seberapa baik ia bekerja di dunia nyata.
           </p>
         </div>
-        <!-- Bento Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-sm mt-4 reveal">
-          <div class="h-64 bg-[#1A1A1A] rounded-xl border border-white/10 relative overflow-hidden group">
-            <img class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-300"
-              src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=800&auto=format&fit=crop"
-              alt="Workspace" />
-            <div
-              class="absolute bottom-4 left-4 font-label-sm text-label-sm text-on-surface bg-surface-dim/80 px-2 py-1 rounded">
-              Ruang Berkarya</div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="editorial-card rounded-sm overflow-hidden relative aspect-[16/10] group">
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=800&auto=format&fit=crop"
+              alt="Ruang kerja digital" loading="lazy"
+              class="w-full h-full object-cover opacity-65 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500" />
+            <div class="absolute bottom-3 left-3 bg-[#080808]/85 border border-white/15 px-3 py-1 rounded-sm font-mono-label text-[10px] text-white">
+              RUANG BERKARYA
+            </div>
           </div>
-          <div
-            class="h-64 bg-surface-container rounded-xl border border-white/10 flex items-center justify-center p-stack-md group hover:border-primary-container transition-colors">
-            <blockquote class="font-body-lg text-body-lg text-on-surface italic text-center">
+
+          <div class="quote-crimson-card rounded-sm p-6 flex flex-col justify-between">
+            <span class="font-serif text-4xl text-red-400 leading-none" aria-hidden="true">“</span>
+            <blockquote class="text-base sm:text-lg text-neutral-100 leading-snug">
               "Kreativitas bukan hanya tentang bagaimana tampilannya, tetapi bagaimana ia berfungsi."
             </blockquote>
+            <span class="font-serif-accent text-2xl text-white/90 mt-3">Randika Arief</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
-      <div class="md:col-span-4">
-        <h2 class="font-headline-md text-headline-md text-on-surface sticky top-[120px]">Keahlian</h2>
+    <div class="editorial-divider"></div>
+
+    <!-- Skills Tabs -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal" id="skills">
+      <div class="lg:col-span-4">
+        <span class="font-mono-label text-[11px] text-red-500 font-bold">03 — CAPABILITIES</span>
+        <h2 class="font-display text-4xl text-white uppercase mt-2">KEAHLIAN INTI</h2>
+        <p class="text-sm text-neutral-400 mt-3 leading-relaxed">
+          Kombinasi keterampilan teknis pengembangan web, desain antarmuka, analisis data, serta kolaborasi tim.
+        </p>
       </div>
-      <div class="md:col-span-8">
-        <!-- Tabs -->
-        <div class="mb-stack-sm flex gap-6 border-b border-white/10 pb-0">
-          <button class="tab-btn active font-label-sm text-label-sm pb-3 transition-colors" data-tab="kategori-1">Web
-            Developer</button>
-          <button
-            class="tab-btn font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface pb-3 transition-colors"
-            data-tab="kategori-2">And Other</button>
-          <button
-            class="tab-btn font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface pb-3 transition-colors"
-            data-tab="kategori-3">Soft Skills</button>
+
+      <div class="lg:col-span-8">
+        <div class="flex flex-wrap gap-6 border-b border-white/10 mb-6" role="tablist">
+          <button type="button" class="tab-btn active font-mono-label text-xs pb-3 transition-colors cursor-pointer" data-tab="kategori-1">
+            Web Developer
+          </button>
+          <button type="button" class="tab-btn font-mono-label text-xs text-neutral-400 hover:text-white pb-3 transition-colors cursor-pointer" data-tab="kategori-2">
+            Design &amp; Data
+          </button>
+          <button type="button" class="tab-btn font-mono-label text-xs text-neutral-400 hover:text-white pb-3 transition-colors cursor-pointer" data-tab="kategori-3">
+            Soft Skills
+          </button>
         </div>
 
-        <!-- Kategori 1 -->
-        <div class="skill-panel active grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4" id="kategori-1">
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">code</span>
-            <span class="font-label-sm text-label-sm text-on-surface">HTML & CSS</span>
+        <div class="skill-panel active grid-cols-2 sm:grid-cols-3 gap-4" id="kategori-1">
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">code</span>
+            <span class="font-mono-label text-xs text-white">HTML &amp; CSS</span>
           </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">hub</span>
-            <span class="font-label-sm text-label-sm text-on-surface">React JS</span>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">hub</span>
+            <span class="font-mono-label text-xs text-white">React JS</span>
           </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">style</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Tailwind CSS</span>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">style</span>
+            <span class="font-mono-label text-xs text-white">Tailwind CSS</span>
           </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">dns</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Express JS</span>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">dns</span>
+            <span class="font-mono-label text-xs text-white">Express JS</span>
           </div>
-        </div>
-
-        <!-- Kategori 2 -->
-        <div class="skill-panel grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4" id="kategori-2">
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">table_chart</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Excel</span>
-          </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">design_services</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Figma</span>
-          </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">storage</span>
-            <span class="font-label-sm text-label-sm text-on-surface">SQL</span>
-          </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">terminal</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Python</span>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">javascript</span>
+            <span class="font-mono-label text-xs text-white">JavaScript</span>
           </div>
         </div>
 
-        <!-- Soft Skills -->
-        <div class="skill-panel grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4" id="kategori-3">
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">groups</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Team Collaboration</span>
+        <div class="skill-panel grid-cols-2 sm:grid-cols-3 gap-4" id="kategori-2">
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">design_services</span>
+            <span class="font-mono-label text-xs text-white">Figma</span>
           </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">psychology</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Problem Solving</span>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">storage</span>
+            <span class="font-mono-label text-xs text-white">SQL</span>
           </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">record_voice_over</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Komunikasi</span>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">terminal</span>
+            <span class="font-mono-label text-xs text-white">Python</span>
           </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">task_alt</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Manajemen Proyek</span>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">table_chart</span>
+            <span class="font-mono-label text-xs text-white">Excel</span>
           </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">schedule</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Time Management</span>
+        </div>
+
+        <div class="skill-panel grid-cols-2 sm:grid-cols-3 gap-4" id="kategori-3">
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">groups</span>
+            <span class="font-mono-label text-xs text-white">Team Collaboration</span>
           </div>
-          <div
-            class="bg-[#1A1A1A] rounded-lg p-4 border border-white/10 flex items-center gap-3 hover:bg-surface-variant hover:border-primary-container/50 transition-colors cursor-default">
-            <span class="material-symbols-outlined text-primary-container">auto_stories</span>
-            <span class="font-label-sm text-label-sm text-on-surface">Continuous Learning</span>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">psychology</span>
+            <span class="font-mono-label text-xs text-white">Problem Solving</span>
+          </div>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">record_voice_over</span>
+            <span class="font-mono-label text-xs text-white">Komunikasi</span>
+          </div>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">task_alt</span>
+            <span class="font-mono-label text-xs text-white">Manajemen Proyek</span>
+          </div>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">schedule</span>
+            <span class="font-mono-label text-xs text-white">Time Management</span>
+          </div>
+          <div class="editorial-card rounded-sm p-4 flex items-center gap-3">
+            <span class="material-symbols-outlined text-red-500">auto_stories</span>
+            <span class="font-mono-label text-xs text-white">Continuous Learning</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section
-      class="bg-[#1A1A1A] border border-white/10 rounded-xl p-stack-lg flex flex-col items-center text-center relative overflow-hidden group hover:border-primary-container/30 transition-colors">
-      <div class="absolute inset-0 opacity-10 pointer-events-none">
-        <svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern height="40" id="grid-pattern-about" patternUnits="userSpaceOnUse" width="40">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-width="0.5"></path>
-            </pattern>
-          </defs>
-          <rect fill="url(#grid-pattern-about)" height="100%" width="100%"></rect>
-        </svg>
-      </div>
-      <div
-        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl pointer-events-none group-hover:bg-primary-container/10 transition-all duration-700">
-      </div>
-      <h2
-        class="font-display-lg-mobile text-display-lg-mobile md:font-headline-md md:text-headline-md text-on-surface mb-4 z-10">
-        Mari Bangun Sesuatu yang Luar Biasa.</h2>
-      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-8 z-10">
-        Saya selalu terbuka untuk mendiskusikan desain produk, proyek kolaborasi, atau sekadar bertukar pikiran tentang
-        tren antarmuka terbaru.
+    <!-- CTA Banner -->
+    <section class="quote-crimson-card rounded-sm p-8 sm:p-12 text-center bg-editorial-grid reveal">
+      <h2 class="font-display text-4xl sm:text-5xl text-white uppercase">MARI BANGUN SESUATU YANG LUAR BIASA</h2>
+      <p class="text-sm sm:text-base text-neutral-200 max-w-xl mx-auto mt-3">
+        Terbuka untuk mendiskusikan desain produk, pengembangan web, atau peluang kolaborasi kreatif.
       </p>
-      <div class="flex flex-wrap justify-center gap-4 z-10">
-        <a class="font-label-sm text-label-sm bg-primary-container text-on-primary-container px-8 py-4 rounded font-bold hover:opacity-90 hover:scale-105 transition-all"
-          href="contact.html">
+      <div class="flex flex-wrap justify-center gap-4 mt-7">
+        <a href="contact.html"
+          class="bg-red-600 hover:bg-red-500 text-white font-mono-label text-xs font-bold px-6 py-3.5 rounded-sm transition-colors">
           Mulai Percakapan
         </a>
-        <a class="font-label-sm text-label-sm border border-white/30 text-on-surface px-8 py-4 rounded hover:border-primary-container hover:text-primary-container transition-colors"
-          href="projects.html">
+        <a href="projects.html"
+          class="border border-white/30 hover:border-white text-white font-mono-label text-xs px-6 py-3.5 rounded-sm transition-colors">
           Lihat Proyek Saya
         </a>
       </div>
     </section>
+
   </main>
 
-  <!-- Footer -->
-  <footer class="w-full border-t border-white/10 bg-surface-container mt-section-gap">
-    <div
-      class="flex flex-col md:flex-row justify-between items-center px-gutter py-stack-lg max-w-container-max mx-auto gap-stack-md">
-      <div class="font-headline-md text-headline-md text-on-surface">RNDY PORTOFOLIO</div>
-      <div class="flex gap-6">
-        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
-          href="https://www.linkedin.com/in/randika-arief-fadilah-25a28a427/">LinkedIn</a>
-        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
-          href="https://github.com/Randikaarief">GitHub</a>
-        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
-          href="https://www.instagram.com/randikarief_/">Instagram</a>
-        <a class="font-label-sm text-label-sm text-on-secondary-container hover:text-primary transition-colors"
-          href="contact.html">Email</a>
+  <footer class="border-t border-white/10 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-display text-xl text-white tracking-tight">
+        RNDY <span class="text-red-500">PORTFOLIO</span>
       </div>
-      <div class="font-label-sm text-label-sm text-on-secondary-container">© 2026 RNDY PORTFOLIO. All rights
-        reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="https://www.linkedin.com/in/randika-arief-fadilah-25a28a427/" target="_blank" rel="noopener noreferrer"
+          class="font-mono-label text-[11px] text-neutral-400 hover:text-red-500 transition-colors">LinkedIn</a>
+        <a href="https://github.com/Randikaarief" target="_blank" rel="noopener noreferrer"
+          class="font-mono-label text-[11px] text-neutral-400 hover:text-red-500 transition-colors">GitHub</a>
+        <a href="https://www.instagram.com/randikarief_/" target="_blank" rel="noopener noreferrer"
+          class="font-mono-label text-[11px] text-neutral-400 hover:text-red-500 transition-colors">Instagram</a>
+        <a href="https://www.tiktok.com/@randikarief_" target="_blank" rel="noopener noreferrer"
+          class="font-mono-label text-[11px] text-neutral-400 hover:text-red-500 transition-colors">TikTok</a>
+        <a href="contact.html"
+          class="font-mono-label text-[11px] text-neutral-400 hover:text-red-500 transition-colors">Email</a>
+      </div>
+      <p class="font-mono-label text-[10px] text-neutral-500">
+        © 2026 RNDY PORTFOLIO. ALL RIGHTS RESERVED.
+      </p>
     </div>
   </footer>
 
+  <script src="js/main.js"></script>
   <script>
-    // Mobile menu toggle
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuIcon = document.getElementById('menu-icon');
-    menuToggle.addEventListener('click', () => {
-      mobileMenu.classList.toggle('open');
-      menuIcon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
-    });
-
-    // Skill tabs
     const tabs = document.querySelectorAll('.tab-btn');
     const panels = document.querySelectorAll('.skill-panel');
-    tabs.forEach(tab => {
+    tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        panels.forEach(p => p.classList.remove('active'));
+        tabs.forEach((t) => {
+          t.classList.remove('active');
+          t.classList.add('text-neutral-400');
+        });
+        panels.forEach((p) => p.classList.remove('active'));
         tab.classList.add('active');
-        document.getElementById(tab.dataset.tab).classList.add('active');
+        tab.classList.remove('text-neutral-400');
+        const target = document.getElementById(tab.dataset.tab);
+        if (target) target.classList.add('active');
       });
     });
-
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 
