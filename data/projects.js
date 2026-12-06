@@ -20,7 +20,7 @@
 const myProjects = [
     {
     title: "Sakinah — Platform Ibadah Digital",
-    category: "WEB PWA & ANDROID APP",
+    category: "Mobile & Web Application",
     year: "2026",
     role: "Full-Stack & Mobile Developer",
     image: "sakinah.png",
@@ -95,7 +95,7 @@ const myProjects = [
   },
   {
     "title": "CITA SISWA — Platform Beasiswa & Prestasi",
-    "category": "Web Application",
+    "category": "WEB APPLICATION",
     "year": "2026",
     "role": "Frontend & UI/UX Developer",
     "image": "citasiswa.png",
