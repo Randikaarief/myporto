@@ -18,6 +18,32 @@
  * }
  */
 const myProjects = [
+    {
+    title: "Sakinah — Platform Ibadah Digital",
+    category: "WEB PWA & ANDROID APP",
+    year: "2026",
+    role: "Full-Stack & Mobile Developer",
+    image: "sakinah.png",
+    description:
+      "Aplikasi ibadah digital all-in-one berbasis offline-first (Web PWA & APK Android) yang menggabungkan Mushaf Al-Qur’an 30 juz, pemutar murrotal multi-qari, jadwal sholat standar Kemenag RI, kompas arah kiblat, buku panduan ibadah, doa & dzikir pagi-petang, tasbih digital, kalkulator zakat, dan kalender Hijriah dalam satu ruang yang bersih dan ringan.",
+    techStack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "PWA (Workbox)",
+      "IndexedDB",
+      "Adhan.js",
+      "Capacitor Android"
+    ],
+    highlights: [
+      "Arsitektur offline-first dengan bundel 114 surah (6.236 ayat Utsmani, terjemah & tafsir ringkas Kemenag RI), precache Service Worker, penyimpanan lokal IndexedDB, serta ekspor/impor cadangan data JSON lintas perangkat",
+      "Pemutar murrotal interaktif multi-qari dengan sorotan ayat aktif di mushaf, unduhan audio offline per surah, sleep timer, mode pengulangan, dan kontrol layar kunci (MediaSession API)",
+      "Perhitungan jadwal sholat lokal berbasis astronomi (Kemenag RI untuk zona WIB, WITA, WIT), kompas arah kiblat, jadwal bulanan ekspor CSV, serta notifikasi sholat native di background Android (@capacitor/local-notifications)",
+      "Antarmuka adaptif (collapsible left sidebar di desktop & bottom navigation di mobile) dengan tema terang/gelap berbasis token warna OKLCH, font Arab Amiri, dan aksesibilitas WCAG"
+    ],
+    link: "https://sakinah-nu.vercel.app/"
+  },
   {
     "title": "Kembar Jaya Elektronik — Aplikasi Kasir (POS)",
     "category": "Mobile & Web Application",
