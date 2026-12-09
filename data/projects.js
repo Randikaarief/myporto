@@ -20,7 +20,7 @@
 const myProjects = [
 {
   title: "CineTix — Sistem Pemesanan Tiket Bioskop",
-  category: "Web Application",
+  category: "WEB APPLICATION",
   year: "2026",
   role: "Full-Stack Developer",
   image: "cinetix.png",
