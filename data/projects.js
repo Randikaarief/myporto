@@ -18,6 +18,39 @@
  * }
  */
 const myProjects = [
+{
+  title: "CineTix — Sistem Pemesanan Tiket Bioskop",
+  category: "Web Application",
+  year: "2026",
+  role: "Full-Stack Developer",
+  image: "cinetix.png",
+  description:
+    "Aplikasi pemesanan tiket bioskop full-stack ala TIX ID / CGV dengan fokus pada logika bisnis nyata: konsistensi data transaksional, anti double booking di bawah konkurensi tinggi, auto-expire penguncian kursi, validasi anti-bentrok jadwal studio, dan check-in QR atomik. Pelanggan dapat menjelajahi film dari katalog TMDB, memilih jadwal WIB dan kursi Reguler/VIP, membayar (simulasi atau Midtrans Sandbox), lalu menerima e-ticket QR. Admin memiliki dashboard penjualan & okupansi, manajemen bioskop/studio/denah kursi, penjadwalan anti-bentrok, dan scanner check-in berbasis kamera. Tersedia mode demo 1-klik sebagai Pelanggan atau Admin.",
+  techStack: [
+    "Go",
+    "Gin",
+    "pgx/v5",
+    "PostgreSQL 16",
+    "Next.js 15",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "TanStack Query",
+    "JWT (httpOnly Cookie)",
+    "Midtrans",
+    "TMDB API",
+    "OpenAPI/Swagger",
+    "Docker Compose",
+    "GitHub Actions"
+  ],
+  highlights: [
+    "Anti double booking dua lapis: transaksi dengan row-level locking terurut (SELECT ... ORDER BY id FOR UPDATE untuk mencegah deadlock) ditambah UNIQUE (showtime_id, seat_id) di database yang diterjemahkan menjadi HTTP 409 SEAT_TAKEN; terbukti lewat skrip uji 50 request paralel yang menghasilkan tepat 1 sukses dan 49 penolakan",
+    "Auto-expire kursi 10 menit lewat goroutine scheduler per menit dengan pg_try_advisory_xact_lock (aman untuk multi-instance), dipadukan lazy expiry di endpoint baca, serta pembayaran atomik (UPDATE ... WHERE status='pending' AND expires_at > now()) untuk mencegah race antara bayar dan expire",
+    "Validasi bentrok jadwal studio memakai GiST exclusion constraint pada tstzrange half-open [), dengan jeda bersih-bersih 15 menit otomatis dan penolakan 409 SHOWTIME_CONFLICT",
+    "Check-in QR atomik dengan jendela waktu validasi (2 jam sebelum tayang hingga film selesai), scanner kamera (html5-qrcode) di panel admin, JWT httpOnly cookie dengan RBAC customer/admin, rate limiting, serta pembayaran dual-mode simulation/Midtrans Snap + webhook",
+    "Monolit modular Go (auth, movies, cinemas, showtimes, bookings, payments, tickets, admin) dengan integration test PostgreSQL berflag -race, dokumentasi OpenAPI/Swagger, ERD, Docker Compose, dan CI GitHub Actions; frontend polling peta kursi tiap 6 detik dengan navigasi keyboard aksesibel"
+  ],
+  link: "https://cinetix-udwq.vercel.app/"
+},
     {
     title: "Sakinah — Platform Ibadah Digital",
     category: "Mobile & Web Application",
