@@ -18,7 +18,32 @@
  * }
  */
 const myProjects = [
-{
+  {
+    title: "SMART PLANT CARE",
+    category: "INTERNET OF THINGS",
+    year: "2026",
+    role: "Hardware Designer – Perancangan & Perakitan Komponen",
+    image: "smart-plant-care.png",
+    description:
+      "Sistem Smart Greenhouse berbasis ESP32 untuk memantau dan mengontrol kondisi tanaman secara otomatis. Saya bertanggung jawab pada perancangan dan perakitan komponen hardware, mulai dari survei kebutuhan, pemilihan komponen, hingga integrasi ESP32 dengan sensor DHT11, Capacitive Soil Moisture Sensor, relay, pompa air, kipas, dan LCD. Sistem ini membaca kelembapan tanah, suhu, dan kelembapan udara, lalu mengaktifkan pompa dan kipas secara otomatis berdasarkan ambang batas, dengan data yang tampil di LCD dan dashboard web.",
+    techStack: [
+      "ESP32",
+      "DHT11",
+      "Capacitive Soil Moisture Sensor",
+      "Relay Module",
+      "Pompa Air & Kipas",
+      "LCD",
+      "Arduino IDE"
+    ],
+    highlights: [
+      "Merancang dan merakit rangkaian ESP32 dengan sensor, relay, pompa, kipas, dan LCD",
+      "Memilih komponen yang efisien dengan total biaya sekitar Rp 529.000",
+      "Mengintegrasikan kontrol otomatis penyiraman dan sirkulasi udara berbasis ambang batas",
+      "Melakukan pengujian dan kalibrasi sensor agar pembacaan akurat"
+    ],
+    link: "https://smartplant-care.vercel.app/"
+  },
+  {
   title: "CineTix — Sistem Pemesanan Tiket Bioskop",
   category: "WEB APPLICATION",
   year: "2026",
