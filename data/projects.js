@@ -23,7 +23,7 @@ const myProjects = [
     category: "INTERNET OF THINGS",
     year: "2026",
     role: "Hardware Designer – Perancangan & Perakitan Komponen",
-    image: "smart-plant-care.png",
+    image: "smart-plant-care.jpeg",
     description:
       "Sistem Smart Greenhouse berbasis ESP32 untuk memantau dan mengontrol kondisi tanaman secara otomatis. Saya bertanggung jawab pada perancangan dan perakitan komponen hardware, mulai dari survei kebutuhan, pemilihan komponen, hingga integrasi ESP32 dengan sensor DHT11, Capacitive Soil Moisture Sensor, relay, pompa air, kipas, dan LCD. Sistem ini membaca kelembapan tanah, suhu, dan kelembapan udara, lalu mengaktifkan pompa dan kipas secara otomatis berdasarkan ambang batas, dengan data yang tampil di LCD dan dashboard web.",
     techStack: [
